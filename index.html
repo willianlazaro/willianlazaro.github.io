@@ -10,7 +10,7 @@
 <meta property="og:title" content="Willian Lázaro, mapas e geoprocessamento ambiental">
 <meta property="og:description" content="Mapas para licenciamento, estudos ambientais e pesquisa, com camadas editáveis.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://willianlazaro.github.io/mapa-lencois-1000.webp">
+<meta property="og:image" content="https://willianlazaro.github.io/mapa-calor-e-arvores-1000.webp">
 <link rel="icon" href="icone.svg" type="image/svg+xml">
 <link rel="preload" href="outfit-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="site.css">
@@ -24,7 +24,7 @@
     <nav class="larga" aria-label="Seções">
       <a href="#mapas">Mapas</a>
       <a href="#servicos">Serviços</a>
-      <a href="#projeto">Projeto</a>
+      <a href="#projetos">Projetos</a>
       <a href="#sobre">Sobre</a>
       <a href="#perguntas">Perguntas</a>
       <a href="#contato">Contato</a>
@@ -34,7 +34,7 @@
       <nav aria-label="Seções">
         <a href="#mapas">Mapas</a>
         <a href="#servicos">Serviços</a>
-        <a href="#projeto">Projeto</a>
+        <a href="#projetos">Projetos</a>
         <a href="#sobre">Sobre</a>
         <a href="#perguntas">Perguntas</a>
         <a href="#contato">Contato</a>
@@ -57,50 +57,71 @@
       <p class="nota">Willian Lázaro, Salvador, Bahia. Atendimento à distância.</p>
     </div>
     <figure class="recorte">
-      <img src="detalhe-lencois.webp" width="740" height="840" fetchpriority="high" alt="Recorte de um mapa de Lençóis, na Bahia, com a sede municipal, as rodovias BR-242 e BA-144 e os rios São José e Santo Antônio">
-      <figcaption>Recorte do mapa de localização de Lençóis, na Chapada Diamantina.</figcaption>
+      <img src="detalhe-rio-dos-seixos.webp" width="740" height="840" fetchpriority="high" alt="Recorte do mapa de APP do Rio dos Seixos, com a faixa de 30 metros ao longo do trecho aberto no Vale do Canela e o ponto onde o rio entra na galeria">
+      <figcaption>Recorte do mapa de APP do Rio dos Seixos, em Salvador.</figcaption>
     </figure>
   </div>
 </section>
 
 <section id="mapas">
   <div class="w">
-    <h2>Três mapas para você avaliar.</h2>
-    <p class="intro">São amostras feitas com dados públicos do IBGE, em folha A3 e escala exata. Abra o PDF e aproxime à vontade.</p>
-
-    <article class="principal">
-      <a class="folha" href="mapa-lencois.pdf" aria-label="Abrir o PDF do mapa de Lençóis"><img src="mapa-lencois-2064.webp" srcset="mapa-lencois-1000.webp 1000w, mapa-lencois-2064.webp 2064w" sizes="(max-width:1080px) 94vw, 1020px" width="2064" height="1468" alt="Mapa de localização do município de Lençóis, com municípios vizinhos, rios, rodovias, legenda e carimbo"></a>
-      <div class="sobre-folha">
-        <h3>Localização e acessos de Lençóis, 1:300.000</h3>
-        <p>O mapa que abre quase todo relatório. Mostra onde fica a área, por quais estradas se chega e quais rios e municípios estão em volta.</p>
-        <a class="pdf" href="mapa-lencois.pdf">Abrir em PDF</a>
-      </div>
-    </article>
-
-    <div class="par">
-      <article>
-        <a class="folha" href="mapa-jequitinhonha.pdf" aria-label="Abrir o PDF do mapa de APP do rio Jequitinhonha"><img loading="lazy" src="mapa-jequitinhonha-1000.webp" width="1000" height="711" alt="Mapa da APP do rio Jequitinhonha entre Itapebi e Belmonte, com faixas de 100 e de 200 metros"></a>
+    <h2>Cinco mapas do mesmo pedaço de Salvador.</h2>
+    <p class="intro">Barra, Graça, Canela, Calabar e Alto das Pombas, em volta do Rio dos Seixos. São amostras em folha A3 e escala exata, feitas com dados públicos. Passe para o lado e abra o PDF para aproximar.</p>
+  </div>
+  <div class="galeria" role="group" aria-roledescription="galeria" aria-label="Mapas de amostra">
+    <ul class="trilho" tabindex="0">
+      <li class="slide" id="mapa-1" aria-label="1 de 5">
+        <a class="folha" href="mapa-app-rio-dos-seixos.pdf" aria-label="Abrir o PDF: APP do Rio dos Seixos"><img fetchpriority="low" src="mapa-app-rio-dos-seixos-1000.webp" srcset="mapa-app-rio-dos-seixos-1000.webp 1000w, mapa-app-rio-dos-seixos-2000.webp 2000w" sizes="(max-width:820px) 86vw, 860px" width="1000" height="712" alt="Mapa da APP do Rio dos Seixos, com a faixa de 30 metros no trecho aberto do Vale do Canela e a galeria sob a Avenida Centenário até o Morro do Cristo"></a>
         <div class="sobre-folha">
-          <h3>APP do rio Jequitinhonha, 1:75.000</h3>
-          <p>A faixa muda com a largura do rio, como manda o Código Florestal. Medi a largura ao longo do trecho e apliquei 100 ou 200 metros. O resultado é indicativo e pede conferência em campo.</p>
-          <a class="pdf" href="mapa-jequitinhonha.pdf">Abrir em PDF</a>
+          <h3>APP do Rio dos Seixos, 1:10.000</h3>
+          <p>O rio corre aberto no Vale do Canela e depois segue em galeria sob a Avenida Centenário, até a Barra. Calculei a APP só no trecho aberto, porque em rio canalizado o município pode definir outra faixa.</p>
+          <a class="pdf" href="mapa-app-rio-dos-seixos.pdf">Abrir em PDF</a>
         </div>
-      </article>
-      <article>
-        <a class="folha" href="mapa-salvador.pdf" aria-label="Abrir o PDF do mapa de densidade de Salvador"><img loading="lazy" src="mapa-salvador-1000.webp" width="1000" height="711" alt="Mapa da densidade demográfica dos bairros de Salvador no Censo 2022"></a>
+      </li>
+      <li class="slide" id="mapa-2" aria-label="2 de 5">
+        <a class="folha" href="mapa-calor-e-arvores.pdf" aria-label="Abrir o PDF: Calor e falta de árvores"><img loading="lazy" src="mapa-calor-e-arvores-1000.webp" srcset="mapa-calor-e-arvores-1000.webp 1000w, mapa-calor-e-arvores-2000.webp 2000w" sizes="(max-width:820px) 86vw, 860px" width="1000" height="712" alt="Mapa da temperatura da superfície em seis bairros de Salvador, com hachura nos setores onde 80% ou mais das casas ficam em rua sem árvore"></a>
         <div class="sobre-folha">
-          <h3>Densidade por bairro em Salvador, 1:125.000</h3>
-          <p>População do Censo 2022 dividida pela área de cada bairro. Serve de base para diagnóstico socioambiental, saúde e saneamento.</p>
-          <a class="pdf" href="mapa-salvador.pdf">Abrir em PDF</a>
+          <h3>Calor e falta de árvores, 1:12.500</h3>
+          <p>Temperatura da superfície medida por satélite, cruzada com as ruas sem árvore do Censo 2022. A mediana é de 45,5 °C no Alto das Pombas e de 39,9 °C na Graça.</p>
+          <a class="pdf" href="mapa-calor-e-arvores.pdf">Abrir em PDF</a>
         </div>
-      </article>
+      </li>
+      <li class="slide" id="mapa-3" aria-label="3 de 5">
+        <a class="folha" href="mapa-bacia-rio-dos-seixos.pdf" aria-label="Abrir o PDF: Bacia do Rio dos Seixos"><img loading="lazy" src="mapa-bacia-rio-dos-seixos-1000.webp" srcset="mapa-bacia-rio-dos-seixos-1000.webp 1000w, mapa-bacia-rio-dos-seixos-2000.webp 2000w" sizes="(max-width:820px) 86vw, 860px" width="1000" height="712" alt="Mapa da bacia do Rio dos Seixos, com o divisor, as faixas de altitude, o rio aberto e o trecho em galeria"></a>
+        <div class="sobre-folha">
+          <h3>Bacia do Rio dos Seixos, 1:10.000</h3>
+          <p>A área que drena para o rio, delimitada pelo relevo. São 2,18 km² e cerca de 18 mil domicílios, entre o Canela e o Morro do Cristo.</p>
+          <a class="pdf" href="mapa-bacia-rio-dos-seixos.pdf">Abrir em PDF</a>
+        </div>
+      </li>
+      <li class="slide" id="mapa-4" aria-label="4 de 5">
+        <a class="folha" href="mapa-a-pe-ate-o-posto.pdf" aria-label="Abrir o PDF: A pé até o posto de saúde"><img loading="lazy" src="mapa-a-pe-ate-o-posto-1000.webp" srcset="mapa-a-pe-ate-o-posto-1000.webp 1000w, mapa-a-pe-ate-o-posto-2000.webp 2000w" sizes="(max-width:820px) 86vw, 860px" width="1000" height="712" alt="Mapa do Calabar e do Alto das Pombas, com as vias coloridas pelo tempo de caminhada até a unidade de saúde mais próxima"></a>
+        <div class="sobre-folha">
+          <h3>A pé até o posto de saúde, 1:5.000</h3>
+          <p>Tempo de caminhada até a unidade de saúde mais próxima no Calabar e no Alto das Pombas, contando ladeiras e escadarias. Ao fundo, as ruas sem calçada do Censo 2022.</p>
+          <a class="pdf" href="mapa-a-pe-ate-o-posto.pdf">Abrir em PDF</a>
+        </div>
+      </li>
+      <li class="slide" id="mapa-5" aria-label="5 de 5">
+        <a class="folha" href="mapa-do-rio-a-praia.pdf" aria-label="Abrir o PDF: Do rio à praia da Barra"><img loading="lazy" src="mapa-do-rio-a-praia-1000.webp" srcset="mapa-do-rio-a-praia-1000.webp 1000w, mapa-do-rio-a-praia-2000.webp 2000w" sizes="(max-width:820px) 86vw, 860px" width="1000" height="712" alt="Mapa do Rio dos Seixos até o Morro do Cristo, com os pontos de balneabilidade das praias da Barra e de Ondina e um gráfico da qualidade da água do rio"></a>
+        <div class="sobre-folha">
+          <h3>Do rio à praia da Barra, 1:12.500</h3>
+          <p>A qualidade da água do rio de 2013 a 2024 e a balneabilidade das praias vizinhas no boletim de 25/12/2026, com dados do INEMA.</p>
+          <a class="pdf" href="mapa-do-rio-a-praia.pdf">Abrir em PDF</a>
+        </div>
+      </li>
+    </ul>
+    <div class="w controles">
+      <button type="button" class="seta" data-d="-1" aria-label="Mapa anterior"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <p class="conta" aria-live="polite"><b>1</b> de 5</p>
+      <button type="button" class="seta" data-d="1" aria-label="Próximo mapa"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     </div>
   </div>
 </section>
 
 <section>
   <div class="w rec">
-    <div class="folha"><img loading="lazy" src="detalhe-legenda.webp" width="809" height="1063" alt="Lateral do mapa de Lençóis, com legenda, escala gráfica, orientação, referência cartográfica, fontes e notas"></div>
+    <div class="folha"><img loading="lazy" src="detalhe-legenda.webp" width="809" height="1063" alt="Lateral do mapa de APP do Rio dos Seixos, com legenda, escala gráfica, orientação, referência cartográfica, fontes e notas"></div>
     <div>
       <h2>A lateral da folha importa tanto quanto o mapa.</h2>
       <p class="intro">É ali que o analista confere se dá para confiar no desenho.</p>
@@ -142,15 +163,31 @@
   </div>
 </section>
 
-<section id="projeto" class="projeto">
-  <div class="w rec">
-    <div>
-      <h2>Relaxe na Bica, o mapa que eu mantenho no ar.</h2>
-      <p>Criei o Relaxe na Bica para mostrar onde há banheiro, bebedouro, chuveiro e outros equipamentos públicos de água e saneamento. É gratuito, colaborativo e tem código aberto.</p>
-      <p>Os dados ficam no OpenStreetMap, e qualquer pessoa pode corrigir um ponto. Já há mapas prontos para imprimir de 28 bairros de Salvador.</p>
-      <a class="botao sec" href="https://relaxenabica.com.br/">Visitar o site</a>
+<section id="projetos" class="projetos">
+  <div class="w">
+    <h2>Outros projetos.</h2>
+    <p class="intro">Trabalhos que vão além da folha de mapa.</p>
+
+    <article class="projeto rec">
+      <div>
+        <h3>Relaxe na Bica, o mapa que eu mantenho no ar</h3>
+        <p>Criei o Relaxe na Bica para mostrar onde há banheiro, bebedouro, chuveiro e outros equipamentos públicos de água e saneamento. É gratuito, colaborativo e tem código aberto.</p>
+        <p>Os dados ficam no OpenStreetMap, e qualquer pessoa pode corrigir um ponto. Já há mapas prontos para imprimir de 28 bairros de Salvador.</p>
+        <a class="botao sec" href="https://relaxenabica.com.br/">Visitar o site</a>
+      </div>
+      <div class="fone"><img loading="lazy" src="relaxe-na-bica.webp" width="540" height="1150" alt="Tela do Relaxe na Bica com banheiros, bebedouros e chuveiros marcados no mapa de Ondina, em Salvador"></div>
+    </article>
+
+    <!-- Novo projeto: copie um <article class="cartao"> para dentro da lista abaixo e tire o atributo hidden dela.
+    <article class="cartao">
+      <a class="folha" href="LINK"><img loading="lazy" src="IMAGEM.webp" width="800" height="500" alt="DESCRIÇÃO DA IMAGEM"></a>
+      <h3>Nome do projeto</h3>
+      <p>O que é, para quem serve e o que você fez nele.</p>
+      <a class="pdf" href="LINK">Ver o projeto</a>
+    </article>
+    -->
+    <div class="cartoes" hidden>
     </div>
-    <div class="fone"><img loading="lazy" src="relaxe-na-bica.webp" width="540" height="1150" alt="Tela do Relaxe na Bica com banheiros, bebedouros e chuveiros marcados no mapa de Ondina, em Salvador"></div>
   </div>
 </section>
 
@@ -204,13 +241,23 @@
       <a href="https://github.com/willianlazaro">GitHub</a>
       <a href="https://relaxenabica.com.br/">Relaxe na Bica</a>
     </nav>
-    <p>Dados das amostras: IBGE. Tela do Relaxe na Bica: © colaboradores do <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, licença ODbL.</p>
+    <p>Dados das amostras: IBGE, SEI, INEMA, CEM/USP, CNES, Overture Maps e OpenStreetMap. Tela do Relaxe na Bica: © colaboradores do <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, licença ODbL.</p>
     <p>As amostras não substituem levantamento de campo nem peça com responsável técnico.</p>
   </div>
 </footer>
 
 <script>
 // Fecha o menu do celular depois da escolha
+// Galeria: as setas rolam um mapa por vez e o contador acompanha a rolagem
+const trilho = document.querySelector('.trilho'), slides = [...trilho.children];
+const conta = document.querySelector('.conta b'), setas = document.querySelectorAll('.seta');
+let atual = 0;
+const mostra = i => { atual = i; conta.textContent = i + 1; setas[0].disabled = i === 0; setas[1].disabled = i === slides.length - 1; };
+const olho = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) mostra(slides.indexOf(e.target)); }), { root: trilho, threshold: .6 });
+slides.forEach(s => olho.observe(s));
+setas.forEach(b => b.addEventListener('click', () => { const i = Math.max(0, Math.min(slides.length - 1, atual + +b.dataset.d)); trilho.scrollTo({ left: slides[i].offsetLeft - slides[0].offsetLeft, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); }));
+mostra(0);
+
 const menu = document.querySelector('.menu');
 menu.addEventListener('click', e => { if (e.target.closest('a')) menu.open = false; });
 document.addEventListener('click', e => { if (!menu.contains(e.target)) menu.open = false; });
