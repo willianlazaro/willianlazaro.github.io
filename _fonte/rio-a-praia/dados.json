@@ -1,0 +1,93 @@
+{
+ "boletim": {
+  "numero": "44/2026",
+  "data": "25/12/2026",
+  "url": "https://www.ba.gov.br/inema/iniciativas/qualidade-das-praias"
+ },
+ "praias": [
+  {
+   "codigo": "SSA PB 100",
+   "nome": "Porto da Barra",
+   "lon": -38.53314729,
+   "lat": -13.00364207,
+   "propria": false
+  },
+  {
+   "codigo": "SSA SM 100",
+   "nome": "Santa Maria",
+   "lon": -38.53334799,
+   "lat": -13.00617391,
+   "propria": false
+  },
+  {
+   "codigo": "SSA FB 100",
+   "nome": "Farol da Barra",
+   "lon": -38.53064362,
+   "lat": -13.01040561,
+   "propria": false
+  },
+  {
+   "codigo": "SSA FB 200",
+   "nome": "Farol da Barra",
+   "lon": -38.52552778,
+   "lat": -13.01006287,
+   "propria": false
+  },
+  {
+   "codigo": "SSA ON 100",
+   "nome": "Ondina",
+   "lon": -38.50932773,
+   "lat": -13.01111708,
+   "propria": true
+  }
+ ],
+ "rio": {
+  "relatorio": "Rios de Salvador, campanha de 2024",
+  "ano_relatorio": 2024,
+  "campanha": "26 a 29/11/2024",
+  "anos": [
+   2013,
+   2014,
+   2015,
+   2016,
+   2017,
+   2018,
+   2019,
+   2020,
+   2021,
+   2022,
+   2023,
+   2024
+  ],
+  "iqa_sei01": [
+   17,
+   15,
+   39,
+   40,
+   51,
+   44,
+   49,
+   51,
+   54,
+   48,
+   48,
+   42
+  ],
+  "iqa_sei02": [
+   33,
+   22,
+   29,
+   34,
+   35,
+   28,
+   50,
+   17,
+   41,
+   27,
+   38,
+   46
+  ],
+  "coliformes_sei01": "330 mil",
+  "coliformes_sei02": "2,8 milhões"
+ }
+}
