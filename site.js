@@ -1,15 +1,24 @@
-// Galeria: as setas rolam um mapa por vez e o contador acompanha a rolagem
+// Galeria: passa sozinha, pausa com o mouse em cima, com o foco dentro ou pelo botão
 const calmo = matchMedia('(prefers-reduced-motion:reduce)');
-const trilho = document.querySelector('.trilho'), slides = [...trilho.children];
-const conta = document.querySelector('.conta b'), setas = document.querySelectorAll('.seta');
-let atual = 0;
-const mostra = i => { atual = i; conta.textContent = i + 1; setas[0].disabled = i === 0; setas[1].disabled = i === slides.length - 1; };
+const galeria = document.querySelector('.galeria'), trilho = galeria.querySelector('.trilho'), slides = [...trilho.children];
+const conta = galeria.querySelector('.conta b'), pontos = [...galeria.querySelectorAll('.pontos button')], pausa = galeria.querySelector('.pausa');
+let atual = 0, ligado = !calmo.matches, emCima = false, naTela = false, relogio = 0;
+const mostra = i => { atual = i; conta.textContent = i + 1; pontos.forEach((p, k) => k === i ? p.setAttribute('aria-current', 'true') : p.removeAttribute('aria-current')); };
+const vai = (i, suave = true) => { i = (i + slides.length) % slides.length; trilho.scrollTo({ left: slides[i].offsetLeft - slides[0].offsetLeft, behavior: suave && !calmo.matches ? 'smooth' : 'auto' }); mostra(i); };
+const agenda = () => { clearInterval(relogio); if (ligado && naTela && !emCima && !document.hidden) relogio = setInterval(() => vai(atual + 1), 6000); };
 const olho = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) mostra(slides.indexOf(e.target)); }), { root: trilho, threshold: .6 });
 slides.forEach(s => olho.observe(s));
-setas.forEach(b => b.addEventListener('click', () => {
-  const i = Math.max(0, Math.min(slides.length - 1, atual + +b.dataset.d));
-  trilho.scrollTo({ left: slides[i].offsetLeft - slides[0].offsetLeft, behavior: calmo.matches ? 'auto' : 'smooth' });
-}));
+new IntersectionObserver(es => { naTela = es[0].isIntersecting; agenda(); }, { threshold: .4 }).observe(galeria);
+galeria.querySelectorAll('.seta').forEach(b => b.addEventListener('click', () => { vai(atual + +b.dataset.d); agenda(); }));
+pontos.forEach(p => p.addEventListener('click', () => { vai(+p.dataset.i); agenda(); }));
+const para = v => { emCima = v; agenda(); };
+galeria.addEventListener('mouseenter', () => para(true)); galeria.addEventListener('mouseleave', () => para(false));
+galeria.addEventListener('focusin', () => para(true)); galeria.addEventListener('focusout', e => { if (!galeria.contains(e.relatedTarget)) para(false); });
+trilho.addEventListener('touchstart', () => para(true), { passive: true }); trilho.addEventListener('touchend', () => setTimeout(() => para(false), 4000), { passive: true });
+document.addEventListener('visibilitychange', agenda);
+const rotulo = () => { pausa.textContent = ligado ? 'Pausar' : 'Passar sozinho'; pausa.setAttribute('aria-pressed', String(!ligado)); };
+pausa.hidden = false; rotulo();
+pausa.addEventListener('click', () => { ligado = !ligado; rotulo(); agenda(); });
 mostra(0);
 
 // Menu do celular: fecha ao escolher, ao clicar fora e com Esc, devolvendo o foco

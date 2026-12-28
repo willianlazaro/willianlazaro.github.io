@@ -6,8 +6,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Willian Lázaro | Portfólio de mapas e saneamento, Salvador</title>
 <meta name="description" content="Portfólio de Willian Lázaro, de Salvador: mapas técnicos, pranchas de estações de tratamento de água e de esgoto, sistemas e publicações em saneamento e meio ambiente.">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme:light)">
-<meta name="theme-color" content="#0C1B2A" media="(prefers-color-scheme:dark)">
+<meta name="theme-color" content="#2563EB">
 <link rel="canonical" href="https://willianlazaro.github.io/">
 <meta property="og:title" content="Willian Lázaro | Portfólio de mapas e saneamento">
 <meta property="og:description" content="Mapas técnicos, pranchas de ETA e ETE, sistemas e publicações em saneamento e meio ambiente.">
@@ -27,10 +26,10 @@
 <header class="topo">
   <div class="w">
     <a class="marca" href="#conteudo">Willian Lázaro</a>
-    <nav class="larga" aria-label="Seções"><a href="#mapas">Mapas</a><a href="#projetos">Projetos</a><a href="#ia">IA no trabalho</a><a href="#publicacoes">Publicações</a><a href="#sobre">Sobre</a><a href="#perguntas">Perguntas</a><a href="#contato">Contato</a></nav>
+    <nav class="larga" aria-label="Seções"><a href="#mapas">Mapas</a><a href="#projetos">Projetos</a><a href="#ia">IA para engenharia</a><a href="#publicacoes">Publicações</a><a href="#sobre">Sobre</a><a href="#perguntas">Perguntas</a><a href="#contato">Contato</a></nav>
     <details class="menu">
       <summary aria-label="Abrir o menu"><span></span><span></span><span></span></summary>
-      <nav aria-label="Seções, no celular"><a href="#mapas">Mapas</a><a href="#projetos">Projetos</a><a href="#ia">IA no trabalho</a><a href="#publicacoes">Publicações</a><a href="#sobre">Sobre</a><a href="#perguntas">Perguntas</a><a href="#contato">Contato</a></nav>
+      <nav aria-label="Seções, no celular"><a href="#mapas">Mapas</a><a href="#projetos">Projetos</a><a href="#ia">IA para engenharia</a><a href="#publicacoes">Publicações</a><a href="#sobre">Sobre</a><a href="#perguntas">Perguntas</a><a href="#contato">Contato</a></nav>
     </details>
   </div>
 </header>
@@ -57,7 +56,7 @@
 <section id="mapas">
   <div class="w">
     <h2>Cinco mapas do mesmo pedaço de Salvador.</h2>
-    <p class="intro">Barra, Graça, Canela, Calabar e Alto das Pombas, em volta do Rio dos Seixos. São amostras em folha A3 e escala exata, feitas com dados públicos. Passe para o lado e abra o PDF para aproximar.</p>
+    <p class="intro">Barra, Graça, Canela, Calabar e Alto das Pombas, em volta do Rio dos Seixos. São amostras em folha A3 e escala exata, feitas com dados públicos. Abra o PDF para aproximar.</p>
   </div>
   <div class="galeria" role="group" aria-roledescription="galeria" aria-label="Mapas de amostra">
     <ul class="trilho" tabindex="0" aria-label="Mapas de amostra, role para o lado">
@@ -104,8 +103,10 @@
     </ul>
     <div class="w controles">
       <button type="button" class="seta" data-d="-1" aria-label="Mapa anterior"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-      <p class="conta" aria-live="polite"><b>1</b> de 5</p>
+      <div class="pontos"><button type="button" data-i="0" aria-label="Mapa 1: APP do Rio dos Seixos"></button><button type="button" data-i="1" aria-label="Mapa 2: Calor e falta de árvores"></button><button type="button" data-i="2" aria-label="Mapa 3: Bacia do Rio dos Seixos"></button><button type="button" data-i="3" aria-label="Mapa 4: A pé até o posto de saúde"></button><button type="button" data-i="4" aria-label="Mapa 5: Do rio à praia da Barra"></button></div>
       <button type="button" class="seta" data-d="1" aria-label="Próximo mapa"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <p class="conta" aria-live="off"><b>1</b> de 5</p>
+      <button type="button" class="pausa" hidden>Pausar</button>
     </div>
   </div>
 </section>
@@ -130,13 +131,13 @@
 <section id="projetos" class="projetos">
   <div class="w">
     <h2>Projetos.</h2>
-    <p class="intro">Estações de tratamento, um mapa colaborativo no ar e um sistema para controlar licenças.</p>
+    <p class="intro">Um mapa colaborativo no ar, duas estações de tratamento e um sistema para controlar licenças.</p>
 
     <article class="projeto rec">
       <div>
-        <h3>Relaxe na Bica, o mapa que eu mantenho no ar</h3>
-        <p>Criei o Relaxe na Bica para mostrar onde há banheiro, bebedouro, chuveiro e outros equipamentos públicos de água e saneamento. É gratuito, colaborativo e tem código aberto.</p>
-        <p>Os dados ficam no OpenStreetMap, e qualquer pessoa pode corrigir um ponto. Já há mapas prontos para imprimir de 28 bairros de Salvador.</p>
+        <h3>Relaxe na Bica</h3>
+        <p>Um mapa gratuito de banheiros, bebedouros, chuveiros e outros pontos públicos de água, em qualquer cidade. Quem conhece um ponto pode incluir ou corrigir, porque os dados ficam no OpenStreetMap.</p>
+        <p>Idealizei o projeto e fiz o site, que funciona em sete idiomas, exporta os dados e monta mapas para imprimir. Já são 28 bairros de Salvador prontos para impressão.</p>
         <a class="botao sec" href="https://relaxenabica.com.br/" aria-label="Visitar o site do Relaxe na Bica">Visitar o site</a>
       </div>
       <div class="fone"><img loading="lazy" src="relaxe-na-bica.webp" width="540" height="1150" alt="Tela do Relaxe na Bica com banheiros, bebedouros e chuveiros marcados no mapa de Ondina, em Salvador"></div>
@@ -167,8 +168,8 @@
 
 <section id="ia">
   <div class="w">
-    <h2>IA no trabalho de engenharia e meio ambiente.</h2>
-    <p class="intro">Montei doze skills para o Claude, cada uma com as normas, os cálculos e os modelos de uma área. Os mapas e as pranchas deste site saíram delas. Não distribuo os arquivos, mas o resumo abaixo pode servir de roteiro para quem quiser construir as suas.</p>
+    <h2>IA para engenharia e meio ambiente.</h2>
+    <p class="intro">Doze skills que escrevi para o Claude, uma para cada área em que atuo. Cada skill reúne as normas, os cálculos e os modelos de documento da área, para que a resposta venha com referência técnica e possa ser conferida.</p>
     <dl class="skills">
       <div><dt>Engenharia sanitária</dt><dd>Dimensiona e confere água, esgoto, drenagem, hidrologia e instalações prediais, com memória de cálculo em planilha, memorial, orçamento e cronograma.</dd></div>
       <div><dt>Resíduos sólidos</dt><dd>Calcula geração, coleta, compostagem, aterro, lixiviado e biogás. Monta PGRS, PGRCC, PGRSS e plano municipal.</dd></div>
@@ -190,9 +191,23 @@
 <section id="publicacoes">
   <div class="w">
     <h2>Publicações.</h2>
-    <p class="intro">Trabalho acadêmico, artigo e manuais técnicos em que sou autor ou coautor.</p>
+    <p class="intro">Monografia, artigo e manuais técnicos em que sou autor ou coautor.</p>
+
+    <article class="mono rec">
+      <div>
+        <h3>Áreas contaminadas e vigilância em saúde em São Tomé de Paripe</h3>
+        <p class="tipo">Monografia de conclusão de curso em Engenharia Sanitária e Ambiental, UFBA, 2026.</p>
+        <p>Em 2026, a praia de São Tomé de Paripe, em Salvador, foi interditada por contaminação química. A monografia analisa como os órgãos de meio ambiente e de saúde se articularam no episódio.</p>
+        <p>Reuni 233 documentos pela Lei de Acesso à Informação e comparei, em 26 itens, o que 24 normas preveem com o que ficou registrado. A atuação do órgão ambiental está bem documentada. A da vigilância em saúde não apareceu nos documentos, e a aproximação entre os setores veio por iniciativa do Ministério Público.</p>
+        <p>O trabalho termina com uma proposta de atualização da norma estadual de comunicação de emergências e com diretrizes para um protocolo de cooperação entre os dois setores.</p>
+      </div>
+      <figure>
+        <div class="folha"><img loading="lazy" src="monografia-articulacao.webp" width="1212" height="1066" alt="Diagrama da monografia. Articulação prevista: INEMA e SESAB trocam comunicação, informações e atuação coordenada. Articulação identificada nos documentos: o INEMA é a principal fonte, o Ministério Público faz requisições, audiência e articulação entre atores, e a SESAB aparece em menções e convites, sem atuação própria localizada."></div>
+        <figcaption>Articulação prevista nas normas e articulação identificada nos documentos (figura 6 da monografia).</figcaption>
+      </figure>
+    </article>
+
     <ul class="fatos pubs">
-      <li><span class="quando">2026</span><div><b>Áreas contaminadas e vigilância em saúde ambiental em São Tomé de Paripe, Salvador</b><p>Trabalho de conclusão de curso em Engenharia Sanitária e Ambiental, UFBA. Aprovado em dezembro de 2026.</p></div></li>
       <li><span class="quando">2026</span><div><b>Guia prático de licenciamento ambiental na Bahia</b><p>FIEB. Coautor.</p><a class="pdf" href="https://www.fieb.org.br/wp-content/uploads/2025/11/717311_789_manual_de_licenciamento_web_FINAL.pdf" aria-label="Abrir o PDF: Guia prático de licenciamento ambiental na Bahia">Abrir o PDF</a></div></li>
       <li><span class="quando">2024</span><div><b>Manual de autorização de supressão de vegetação</b><p>FIEB. Coautor.</p><a class="pdf" href="https://www.fieb.org.br/wp-content/uploads/2024/08/Manual-ASV-21.08.2024-VD-VersaoFinalDigital.pdf" aria-label="Abrir o PDF: Manual de autorização de supressão de vegetação">Abrir o PDF</a></div></li>
       <li><span class="quando">2024</span><div><b>Manual de licenciamento sanitário para indústrias de cosméticos e saneantes</b><p>FIEB. Coautor.</p><a class="pdf" href="https://www.fieb.org.br/wp-content/uploads/2024/07/A4-MANUAL-DE-LICENCIAMENTO-SANITARIO-WEB-24.07.2024.pdf" aria-label="Abrir o PDF: Manual de licenciamento sanitário para indústrias de cosméticos e saneantes">Abrir o PDF</a></div></li>
@@ -227,7 +242,7 @@
       <details name="perguntas"><summary>As estações de tratamento foram construídas?</summary><p>Não. A ETA e a ETE são projetos acadêmicos da UFBA, sem aprovação de órgão público nem uso em obra.</p></details>
       <details name="perguntas"><summary>Você assina ART?</summary><p>Não. Ainda não tenho registro no CREA. Quando um trabalho exige responsável técnico, ele precisa ser revisado e assinado por um profissional registrado.</p></details>
       <details name="perguntas"><summary>De onde vêm os dados dos mapas?</summary><p>De bases públicas, como IBGE, SEI, INEMA e OpenStreetMap. A fonte de cada camada está escrita na lateral da folha.</p></details>
-      <details name="perguntas"><summary>Com que ferramentas você trabalha?</summary><p>QGIS, ArcGIS, AutoCAD, Power BI, Python e SQL. Também uso IA com skills que eu mesmo montei, sempre conferindo o resultado com a norma.</p></details>
+      <details name="perguntas"><summary>Com que ferramentas você trabalha?</summary><p>QGIS, ArcGIS, AutoCAD, Power BI, Python e SQL.</p></details>
       <details name="perguntas"><summary>Posso usar um mapa daqui?</summary><p>Pode compartilhar, citando a autoria e as fontes. Para outro uso, fale comigo antes.</p></details>
     </div>
   </div>

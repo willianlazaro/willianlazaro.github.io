@@ -2,10 +2,9 @@
 @font-face{font-family:Inter;font-weight:600;font-display:swap;src:url(inter-latin-600-normal.woff2) format("woff2")}
 @font-face{font-family:Outfit;font-weight:800;font-display:swap;src:url(outfit-latin-800-normal.woff2) format("woff2")}
 
-/* Mesma família visual do Relaxe na Bica, com o marinho e o verde da capa do LinkedIn */
-:root{color-scheme:light;--bg:#fff;--ink:#0C1B2A;--mut:#475766;--cor:#0B6E4F;--cor2:#095A41;--line:#D6DEE4;--tint:#F3F7F6;--moldura:#0C1B2A}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0C1B2A;--ink:#F0F5F7;--mut:#B4C2CC;--cor:#6FD3AE;--cor2:#8FE0C2;--line:#2A3D4E;--tint:#12263A;--moldura:#3A5064}}
-:root[data-theme=dark]{color-scheme:dark;--bg:#0C1B2A;--ink:#F0F5F7;--mut:#B4C2CC;--cor:#6FD3AE;--cor2:#8FE0C2;--line:#2A3D4E;--tint:#12263A;--moldura:#3A5064}
+/* Mesma identidade do Relaxe na Bica e do Pacer: azul #2563EB sobre branco, tinta #0B1220 */
+:root{color-scheme:light dark;--bg:#fff;--ink:#0B1220;--mut:#475569;--cor:#2563EB;--cor2:#1D4ED8;--line:#D5DCE6;--tint:#F4F7FB;--moldura:#0B1220}
+@media (prefers-color-scheme:dark){:root{--bg:#0B1220;--ink:#F1F5F9;--mut:#B6C2D4;--cor:#8AB0FF;--cor2:#A5C8FF;--line:#2A3650;--tint:#101A2D;--moldura:#2A3650}}
 
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:80px;-webkit-text-size-adjust:100%}
@@ -31,20 +30,20 @@ section{padding:80px 0;border-top:1px solid var(--line)}
 .topo .w{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
 .marca{font-family:Outfit,sans-serif;font-weight:800;font-size:1.1875rem;color:var(--ink);text-decoration:none;white-space:nowrap}
 .larga{display:flex;align-items:center;gap:22px}
-.larga a{display:inline-flex;align-items:center;min-height:44px;color:var(--mut);text-decoration:none;font-size:.9375rem}
+.larga a{display:inline-flex;align-items:center;min-height:44px;color:var(--mut);text-decoration:none;font-size:.9375rem;white-space:nowrap}
 .larga a:hover{color:var(--ink)}
 .topo nav a[aria-current]{color:var(--ink);font-weight:600;text-decoration:underline;text-decoration-color:var(--cor);text-decoration-thickness:2px;text-underline-offset:6px}
 .menu{display:none;position:relative}
 .menu summary{list-style:none;width:44px;height:44px;display:grid;place-content:center;gap:5px;cursor:pointer;border:1px solid var(--line);border-radius:10px}
 .menu summary::-webkit-details-marker{display:none}
 .menu summary span{display:block;width:20px;height:2px;background:var(--ink)}
-.menu nav{position:absolute;right:0;top:52px;min-width:210px;padding:8px 0;background:var(--bg);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 24px rgba(12,27,42,.14)}
+.menu nav{position:absolute;right:0;top:52px;min-width:210px;padding:8px 0;background:var(--bg);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 24px rgba(11,18,32,.14)}
 .menu nav a{display:block;padding:12px 18px;color:var(--ink);text-decoration:none}
 
 /* botões */
 .acoes{display:flex;flex-wrap:wrap;gap:12px}
-.botao{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:10px 26px;border:1.5px solid #0B6E4F;border-radius:10px;background:#0B6E4F;color:#fff;font-weight:600;text-decoration:none}
-.botao:hover{background:#095A41;border-color:#095A41;color:#fff}
+.botao{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:10px 26px;border:1.5px solid #2563EB;border-radius:10px;background:#2563EB;color:#fff;font-weight:600;text-decoration:none}
+.botao:hover{background:#1D4ED8;border-color:#1D4ED8;color:#fff}
 .botao.sec{background:none;border-color:var(--ink);color:var(--ink)}
 .botao.sec:hover{background:var(--tint);color:var(--ink)}
 
@@ -58,20 +57,27 @@ figcaption{font-size:.9375rem;line-height:1.5;color:var(--mut);margin-top:12px}
 .recorte img{width:100%;border:1.5px solid var(--moldura)}
 
 /* mapas */
-.folha{display:block;background:#fff;border:1px solid var(--line);padding:6px;box-shadow:0 2px 10px rgba(12,27,42,.07)}
+.folha{display:block;background:#fff;border:1px solid var(--line);padding:6px;box-shadow:0 2px 10px rgba(11,18,32,.07)}
 .folha img{width:100%}
 .folha:hover{border-color:var(--mut)}
 
 /* galeria que corre para o lado */
 .galeria{margin-top:36px}
-.trilho{--lado:max(24px,calc((100vw - 1080px)/2 + 24px));list-style:none;margin:0;padding:4px var(--lado) 14px;display:flex;gap:32px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:var(--lado);overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
-.slide{flex:0 0 min(860px,86vw);scroll-snap-align:start}
-.controles{display:flex;align-items:center;gap:16px;margin-top:10px}
+.trilho{--lado:max(24px,calc((100vw - 1080px)/2 + 24px));list-style:none;margin:0;padding:4px var(--lado) 6px;display:flex;gap:32px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:var(--lado);overscroll-behavior-x:contain;scrollbar-width:none}
+.trilho::-webkit-scrollbar{display:none}
+.slide{flex:0 0 min(860px,86vw);scroll-snap-align:start;display:flex;flex-direction:column}
+.slide .sobre-folha{flex:1;display:flex;flex-direction:column;align-items:flex-start}
+.slide .pdf{margin-top:auto}
+.controles{display:flex;align-items:center;gap:12px;margin-top:14px}
 .seta{width:48px;height:48px;display:grid;place-content:center;border:1.5px solid var(--ink);border-radius:50%;background:none;color:var(--ink);cursor:pointer}
-.seta:hover:not(:disabled){background:var(--tint)}
-.seta:disabled{border-color:var(--line);color:var(--line);cursor:default}
-.conta{margin:0;min-width:4.5em;text-align:center;color:var(--mut);font-variant-numeric:tabular-nums}
-.conta b{color:var(--ink);font-weight:600}
+.seta:hover{background:var(--tint)}
+.pontos{display:flex;gap:2px;margin:0 4px}
+.pontos button{width:28px;height:44px;padding:0;border:0;background:none;cursor:pointer;display:grid;place-content:center}
+.pontos button::before{content:"";width:10px;height:10px;border-radius:50%;border:1.5px solid var(--mut)}
+.pontos button[aria-current]::before{background:var(--cor);border-color:var(--cor);width:22px;border-radius:5px}
+.conta{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.pausa{margin-left:auto;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1.5px solid var(--line);border-radius:10px;background:none;color:var(--ink);font:inherit;font-size:.9375rem;font-weight:600;cursor:pointer}
+.pausa:hover{border-color:var(--mut)}
 .sobre-folha{margin-top:18px}
 .sobre-folha p{color:var(--mut);margin:0 0 8px;max-width:44em}
 .pdf{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
@@ -106,7 +112,10 @@ td:last-child,th:last-child{padding-right:0}
 .projeto .botao{margin-top:12px}
 .fone{justify-self:center;width:min(270px,74vw);border:5px solid var(--moldura);border-radius:28px;overflow:hidden;background:#fff}
 .cartoes{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:48px 40px;margin-top:64px;padding-top:56px;border-top:1px solid var(--line)}
+.cartao{display:flex;flex-direction:column;align-items:flex-start}
+.cartao .folha{align-self:stretch}
 .cartao .folha img{aspect-ratio:16/10;object-fit:cover}
+.cartao .pdf{margin-top:auto}
 .cartoes[hidden]{display:none}
 .cartao h3{margin-top:18px}
 .cartao p{color:var(--mut);margin:0 0 8px}
@@ -118,6 +127,12 @@ td:last-child,th:last-child{padding-right:0}
 .skills dd{margin:4px 0 0;color:var(--mut);font-size:.9375rem;line-height:1.55}
 .aviso{margin:20px 0 0;color:var(--mut);font-size:.9375rem}
 .pubs .pdf{min-height:44px}
+.mono{margin-top:36px;align-items:start}
+.mono h3{font-size:1.5rem;font-family:Outfit,Inter,sans-serif;font-weight:800;letter-spacing:-.01em;line-height:1.2;margin-bottom:6px}
+.mono p{color:var(--mut)}
+.mono .tipo{font-size:.9375rem;margin-bottom:16px}
+.mono .folha{padding:6px}
+.pubs{margin-top:56px}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
 /* quem faz */
@@ -146,7 +161,8 @@ footer nav{display:flex;flex-wrap:wrap;gap:4px 24px;margin-bottom:12px}
 footer nav a{display:inline-flex;align-items:center;min-height:44px}
 footer p{margin:4px 0;max-width:62em}
 
-@media (max-width:1000px){.larga{display:none}.menu{display:block}}
+@media (max-width:1000px){.larga{gap:16px}}
+@media (max-width:860px){.larga{display:none}.menu{display:block}}
 @media (max-width:1000px) and (min-width:821px){.skills{grid-template-columns:repeat(2,1fr)}}
 button:focus-visible,summary:focus-visible,.trilho:focus-visible{outline:3px solid var(--cor);outline-offset:3px}
 @media (forced-colors:active){.seta,.botao{border:1.5px solid ButtonText}}
