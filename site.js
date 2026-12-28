@@ -9,9 +9,6 @@ const agenda = () => { clearInterval(relogio); if (ligado && naTela && !emCima &
 const olho = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) mostra(slides.indexOf(e.target)); }), { root: trilho, threshold: .6 });
 slides.forEach(s => olho.observe(s));
 new IntersectionObserver(es => { naTela = es[0].isIntersecting; agenda(); }, { threshold: .4 }).observe(galeria);
-galeria.querySelectorAll('.seta').forEach(b => b.addEventListener('click', () => { vai(atual + +b.dataset.d); agenda(); }));
-pontos.forEach(p => p.addEventListener('click', () => { vai(+p.dataset.i); agenda(); }));
-const para = v => { emCima = v; agenda(); };
 galeria.addEventListener('mouseenter', () => para(true)); galeria.addEventListener('mouseleave', () => para(false));
 galeria.addEventListener('focusin', () => para(true)); galeria.addEventListener('focusout', e => { if (!galeria.contains(e.relatedTarget)) para(false); });
 trilho.addEventListener('touchstart', () => para(true), { passive: true }); trilho.addEventListener('touchend', () => setTimeout(() => para(false), 4000), { passive: true });
@@ -40,3 +37,6 @@ const vigia = new IntersectionObserver(() => {
 }, { rootMargin: '-35% 0px -64% 0px' });
 secoes.forEach(s => vigia.observe(s));
 elos.forEach(a => a.addEventListener('click', () => { marca(a.getAttribute('href').slice(1)); travado = Date.now() + 900; }));
+
+// Data de hoje na citação, no formato da ABNT
+{ const d = new Date(), m = ['jan.','fev.','mar.','abr.','maio','jun.','jul.','ago.','set.','out.','nov.','dez.'][d.getMonth()]; document.querySelectorAll('.hoje').forEach(e => { e.textContent = d.getDate() + ' ' + m + ' ' + d.getFullYear(); }); }
