@@ -18,8 +18,26 @@ const vigia = new IntersectionObserver(() => {
 secoes.forEach(s => vigia.observe(s));
 elos.forEach(a => a.addEventListener('click', () => { marca(a.getAttribute('href').slice(1)); travado = Date.now() + 900; }));
 
-// Data de hoje na citação, no formato da ABNT
-{ const d = new Date(), m = ['jan.','fev.','mar.','abr.','maio','jun.','jul.','ago.','set.','out.','nov.','dez.'][d.getMonth()]; document.querySelectorAll('.hoje').forEach(e => { e.textContent = d.getDate() + ' ' + m + ' ' + d.getFullYear(); }); }
+// Referência pronta: a pessoa escolhe a peça e o estilo (ABNT, APA ou Chicago), com a data de acesso de hoje
+{ const peca = document.getElementById('cita-peca'), estilo = document.getElementById('cita-estilo'), saida = document.getElementById('cita');
+  if (peca && estilo && saida) {
+    const d = new Date(), abrev = ['jan.','fev.','mar.','abr.','maio','jun.','jul.','ago.','set.','out.','nov.','dez.'][d.getMonth()];
+    const hojeAbnt = d.getDate() + ' ' + abrev + ' ' + d.getFullYear();
+    const hoje = d.getDate() + ' de ' + d.toLocaleDateString('pt-BR', { month: 'long' }) + ' de ' + d.getFullYear();
+    const monta = () => {
+      const o = peca.selectedOptions[0], url = 'https://willianlazaro.github.io/' + o.value, escala = o.dataset.escala, t = document.createElement(estilo.value === 'abnt' ? 'strong' : 'em');
+      t.textContent = o.dataset.titulo;
+      const partes = {
+        abnt: ['SANTANA, Willian Lázaro Alves Muniz de. ', t, '. Salvador, 2026. ' + (escala ? '1 mapa, color. Escala ' + escala : '6 pranchas') + '. Disponível em: ' + url + '. Acesso em: ' + hojeAbnt + '.'],
+        // Mapa: descrição e escala entre colchetes. Prancha: número do desenho e tipo. Data de acesso só no mapa que é atualizado
+        apa: ['Santana, W. L. A. M. de. (2026' + (escala ? '' : ', ' + o.dataset.emissao) + '). ', t, (escala ? ' [Mapa, escala ' + escala + ']. ' : ' (' + o.dataset.codigo + ') [Desenho técnico]. ') + (o.dataset.muda ? 'Recuperado em ' + hoje + ', de ' : '') + url],
+        chicago: ['Santana, Willian Lázaro Alves Muniz de. ', t, '. ' + (escala ? '2026. Mapa, ' + escala + '. Acessado em ' + hoje + '. ' : o.dataset.codigo + ', ' + o.dataset.rev + '. (' + o.dataset.emissao + ' de 2026). ') + url + '.']
+      }[estilo.value];
+      saida.replaceChildren(...partes);
+    };
+    document.querySelectorAll('.seletores,.seletores-dica').forEach(e => { e.hidden = false; });
+    peca.addEventListener('change', monta); estilo.addEventListener('change', monta); monta();
+  } }
 
 // A grade de mapas abre com uma fileira e o botão mostra a seguinte: três por vez no computador, dois no tablet e no celular
 { const itens = [...document.querySelectorAll('.mapas .mapa')], lista = document.querySelector('.mapas');

@@ -8,7 +8,7 @@ Site com amostras de mapas, serviços e experiência. HTML e CSS puros, sem etap
 - `mapa-*-1000.webp`, `mapa-*-2000.webp` e `detalhe-*.webp`: as folhas inteiras e os detalhes em imagem
 - `abertura-linhas.webp`: imagem da abertura. Fontes: linhas e frequência, Cittamobi via GeoReDUS; bairros e limite, IBGE 2022; costa e lagoas, Overture Maps (OpenStreetMap, ODbL)
 
-- `site.js`: menu, destaque da seção e data da citação
+- `site.js`: menu, destaque da seção, botão "Ver mais" e referência pronta (ABNT, APA e Chicago)
 - `pranchas-*.pdf`: pranchas A1 da ETA, da ETE e do aterro sanitário
 - `projeto-*-vista-*.webp`: uma vista de cada conjunto de pranchas, usada na seção Projetos
 - `_fonte/rio-a-praia/`: dados e script que refazem o mapa "Do rio à praia" (o Pages não publica pastas que começam com `_`)
@@ -19,15 +19,17 @@ Letras: Inter e Outfit, licença SIL OFL 1.1.
 
 SEI e DSG: cartografia de referência da Bahia, 1:25.000.
 IBGE: Censo 2022 (bairros, setores, faces de logradouro e entorno dos domicílios) e Malha Municipal.
+MapBiomas: cobertura e uso da terra 2023, via GeoReDUS. MMA: unidades de conservação (CNUC), via GeoReDUS.
+ESA/Copernicus: modelo de superfície GLO-30.
 INEMA: Rios de Salvador (campanha de 2024) e Boletim de Balneabilidade nº 44/2026.
 CEM/USP, via GeoReDUS: temperatura de superfície, média de 2021 a 2025. CNES: unidades de saúde.
 OpenStreetMap e Overture Maps: cursos d'água, vias e edificações, licença ODbL.
 Tela do Relaxe na Bica: © colaboradores do OpenStreetMap, licença ODbL.
 
-As amostras não substituem levantamento de campo nem peça com responsável técnico.
+Os mapas, os projetos e as skills são materiais de apoio, que não substituem o levantamento de campo, o engenheiro sanitarista e ambiental, a consulta às normas e às demais fontes pertinentes, nem o responsável técnico.
 
 ## Atualizar o mapa "Do rio à praia"
 
 1. Edite `_fonte/rio-a-praia/dados.json` com o boletim de balneabilidade mais recente do INEMA e, se houver, a nova campanha do relatório Rios de Salvador.
 2. Rode `python3 _fonte/rio-a-praia/gera.py`. Ele grava na raiz o PDF, as imagens da folha e o recorte do mapa (`mapa-do-rio-a-praia-recorte-640.webp` e `-1280.webp`).
-3. Troque a data em `<span data-boletim>` no `index.html`.
+3. Troque a data em `<span data-boletim>` no rodapé do `index.html`.
