@@ -9,6 +9,9 @@ Site com amostras de mapas, serviços e experiência. HTML e CSS puros, sem etap
 - `abertura-linhas.webp`: imagem da abertura. Fontes: linhas e frequência, Cittamobi via GeoReDUS; bairros e limite, IBGE 2022; costa e lagoas, Overture Maps (OpenStreetMap, ODbL)
 
 - `site.js`: menu, destaque da seção, botão "Ver mais" e referência pronta (ABNT, APA e Chicago)
+- `medicao.js`: aviso de cookies e eventos do Google Analytics; nada é carregado antes do aceite
+- `privacidade.html`: Política de Privacidade
+- `google8c372fffebed3223.html`: verificação do Search Console, não apagar
 - `pranchas-*.pdf`: pranchas A1 da ETA, da ETE e do aterro sanitário
 - `projeto-*-vista-*.webp`: uma vista de cada conjunto de pranchas, usada na seção Projetos
 - `_fonte/rio-a-praia/`: dados e script que refazem o mapa "Do rio à praia" (o Pages não publica pastas que começam com `_`)

@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; connect-src 'self' https://www.googletagmanager.com https://analytics.google.com https://*.analytics.google.com https://*.google-analytics.com; img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com; base-uri 'self'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Willian Lázaro | Portfólio de mapas e saneamento, Salvador</title>
 <meta name="description" content="Portfólio de Willian Lázaro, de Salvador: mapas técnicos, pranchas de estações de tratamento de água e de esgoto e de aterro sanitário, sistemas e publicações em saneamento e meio ambiente.">
@@ -23,6 +23,13 @@
 </head>
 <body>
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<div class="ck" id="ck" role="region" aria-label="Aviso de cookies" tabindex="-1" hidden>
+  <div class="w">
+    <p>Este site usa cookies do Google Analytics para contar os acessos, só se você aceitar. <a href="privacidade.html">Política de Privacidade</a></p>
+    <button type="button" class="botao sec" id="ck-nao">Recusar</button>
+    <button type="button" class="botao sec" id="ck-sim">Aceitar</button>
+  </div>
+</div>
 
 <header class="topo">
   <div class="w">
@@ -375,8 +382,10 @@
       <a href="https://www.linkedin.com/in/willianlazaro">LinkedIn</a>
       <a href="http://lattes.cnpq.br/5448120997280917">Currículo Lattes</a>
       <a href="https://github.com/willianlazaro">GitHub</a>
+      <a href="https://www.youtube.com/@will.barril">YouTube</a>
       <a href="https://relaxenabica.com.br/">Relaxe na Bica</a>
     </nav>
+    <p class="legal"><a href="privacidade.html">Política de Privacidade</a> <button type="button" id="ck-pref">Preferências de cookies</button></p>
     <p>Dados dos mapas: IBGE, SEI e DSG, INEMA, MapBiomas, MMA, CEM/USP, CNES, Cittamobi, ESA/Copernicus, Overture Maps e <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> (© colaboradores, licença ODbL). Parte das bases foi obtida pelo <a href="https://www.redus.org.br/georedus">GeoReDUS</a>. A fonte de cada camada está na folha do mapa.</p>
     <p>Balneabilidade nos mapas “Do rio à praia da Barra” e “Balneabilidade da orla”: boletim do INEMA de <span data-boletim>25/12/2026</span>.</p>
     <p>Os mapas, os projetos e as skills são materiais de apoio, que não substituem o levantamento de campo, o engenheiro sanitarista e ambiental, a consulta às normas e às demais fontes pertinentes, nem o responsável técnico.</p>
@@ -384,5 +393,6 @@
 </footer>
 
 <script src="site.js" defer></script>
+<script src="medicao.js" defer></script>
 </body>
 </html>
