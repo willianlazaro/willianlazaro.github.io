@@ -6,6 +6,7 @@ Site com amostras de mapas, serviços e experiência. HTML e CSS puros, sem etap
 - `mapa-*.pdf`: folhas A3 em escala exata, com as marcas "Amostra de portfólio" e "Willian Lázaro | Portfólio"
 - `mapa-*-recorte-*.webp`: só a área de cada mapa, usada na grade da página
 - `mapa-*-1000.webp`, `mapa-*-2000.webp` e `detalhe-*.webp`: as folhas inteiras e os detalhes em imagem
+- `abertura-linhas.webp`: imagem da abertura. Fontes: linhas e frequência, Cittamobi via GeoReDUS; bairros e limite, IBGE 2022; costa e lagoas, Overture Maps (OpenStreetMap, ODbL)
 
 - `site.js`: menu, destaque da seção e data da citação
 - `pranchas-*.pdf`: pranchas A1 da ETA, da ETE e do aterro sanitário
