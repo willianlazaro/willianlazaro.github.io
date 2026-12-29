@@ -12,6 +12,7 @@ Site com amostras de mapas, serviços e experiência. HTML e CSS puros, sem etap
 - `pranchas-*.pdf`: pranchas A1 da ETA, da ETE e do aterro sanitário
 - `projeto-*-vista-*.webp`: uma vista de cada conjunto de pranchas, usada na seção Projetos
 - `_fonte/rio-a-praia/`: dados e script que refazem o mapa "Do rio à praia" (o Pages não publica pastas que começam com `_`)
+- `_fonte/balneabilidade-orla/`: o mesmo para o mapa "Balneabilidade da orla"; usa o motor de `_fonte/rio-a-praia/motor/`
 
 Letras: Inter e Outfit, licença SIL OFL 1.1.
 
@@ -28,8 +29,10 @@ Tela do Relaxe na Bica: © colaboradores do OpenStreetMap, licença ODbL.
 
 Os mapas, os projetos e as skills são materiais de apoio, que não substituem o levantamento de campo, o engenheiro sanitarista e ambiental, a consulta às normas e às demais fontes pertinentes, nem o responsável técnico.
 
-## Atualizar o mapa "Do rio à praia"
+## Atualizar os mapas de balneabilidade
 
-1. Edite `_fonte/rio-a-praia/dados.json` com o boletim de balneabilidade mais recente do INEMA e, se houver, a nova campanha do relatório Rios de Salvador.
-2. Rode `python3 _fonte/rio-a-praia/gera.py`. Ele grava na raiz o PDF, as imagens da folha e o recorte do mapa (`mapa-do-rio-a-praia-recorte-640.webp` e `-1280.webp`).
-3. Troque a data em `<span data-boletim>` no rodapé do `index.html`.
+Os mapas "Do rio à praia" e "Balneabilidade da orla" usam o mesmo boletim do INEMA e são atualizados juntos.
+
+1. Edite `_fonte/rio-a-praia/dados.json` e `_fonte/balneabilidade-orla/dados.json` com o boletim mais recente e, se houver, a nova campanha do relatório Rios de Salvador (só no primeiro). No segundo, apague o campo `periodo` ou escreva o período novo.
+2. Rode `python3 _fonte/rio-a-praia/gera.py` e `python3 _fonte/balneabilidade-orla/gera.py`. Eles gravam na raiz os PDFs e as imagens.
+3. No `index.html`, troque a data em `<span data-boletim>` no rodapé e o ano em `data-ano` nas duas opções do seletor de citação.

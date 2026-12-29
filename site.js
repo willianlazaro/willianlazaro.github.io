@@ -25,13 +25,13 @@ elos.forEach(a => a.addEventListener('click', () => { marca(a.getAttribute('href
     const hojeAbnt = d.getDate() + ' ' + abrev + ' ' + d.getFullYear();
     const hoje = d.getDate() + ' de ' + d.toLocaleDateString('pt-BR', { month: 'long' }) + ' de ' + d.getFullYear();
     const monta = () => {
-      const o = peca.selectedOptions[0], url = 'https://willianlazaro.github.io/' + o.value, escala = o.dataset.escala, t = document.createElement(estilo.value === 'abnt' ? 'strong' : 'em');
+      const o = peca.selectedOptions[0], url = 'https://willianlazaro.github.io/' + o.value, escala = o.dataset.escala, ano = o.dataset.ano || '2026', t = document.createElement(estilo.value === 'abnt' ? 'strong' : 'em');
       t.textContent = o.dataset.titulo;
       const partes = {
-        abnt: ['SANTANA, Willian Lázaro Alves Muniz de. ', t, '. Salvador, 2026. ' + (escala ? '1 mapa, color. Escala ' + escala : '6 pranchas') + '. Disponível em: ' + url + '. Acesso em: ' + hojeAbnt + '.'],
+        abnt: ['SANTANA, Willian Lázaro Alves Muniz de. ', t, '. Salvador, ' + ano + '. ' + (escala ? '1 mapa, color. Escala ' + escala : '6 pranchas') + '. Disponível em: ' + url + '. Acesso em: ' + hojeAbnt + '.'],
         // Mapa: descrição e escala entre colchetes. Prancha: número do desenho e tipo. Data de acesso só no mapa que é atualizado
-        apa: ['Santana, W. L. A. M. de. (2026' + (escala ? '' : ', ' + o.dataset.emissao) + '). ', t, (escala ? ' [Mapa, escala ' + escala + ']. ' : ' (' + o.dataset.codigo + ') [Desenho técnico]. ') + (o.dataset.muda ? 'Recuperado em ' + hoje + ', de ' : '') + url],
-        chicago: ['Santana, Willian Lázaro Alves Muniz de. ', t, '. ' + (escala ? '2026. Mapa, ' + escala + '. Acessado em ' + hoje + '. ' : o.dataset.codigo + ', ' + o.dataset.rev + '. (' + o.dataset.emissao + ' de 2026). ') + url + '.']
+        apa: ['Santana, W. L. A. M. de. (' + ano + (escala ? '' : ', ' + o.dataset.emissao) + '). ', t, (escala ? ' [Mapa, escala ' + escala + ']. ' : ' (' + o.dataset.codigo + ') [Desenho técnico]. ') + (o.dataset.muda ? 'Recuperado em ' + hoje + ', de ' : '') + url],
+        chicago: ['Santana, Willian Lázaro Alves Muniz de. ', t, '. ' + (escala ? ano + '. Mapa, ' + escala + '. Acessado em ' + hoje + '. ' : o.dataset.codigo + ', ' + o.dataset.rev + '. (' + o.dataset.emissao + ' de 2026). ') + url + '.']
       }[estilo.value];
       saida.replaceChildren(...partes);
     };

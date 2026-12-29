@@ -1,0 +1,51 @@
+{
+ "boletim": {
+  "numero": "44/2026",
+  "data": "25/12/2026",
+  "periodo": "na semana do Natal de 2026",
+  "url": "https://www.ba.gov.br/inema/iniciativas/qualidade-das-praias"
+ },
+ "observacoes": [
+  "São Tomé de Paripe: o boletim recomenda evitar contato com a água (área sob investigação ambiental)."
+ ],
+ "praias": [
+  {"codigo": "SSA IN 100", "nome": "São Tomé de Paripe", "lon": -38.486501, "lat": -12.818596, "propria": false},
+  {"codigo": "SSA PR 200", "nome": "Tubarão", "lon": -38.478727, "lat": -12.834208, "propria": false},
+  {"codigo": "SSA PR 100", "nome": "Periperi", "lon": -38.478414, "lat": -12.871521, "propria": false},
+  {"codigo": "SSA PE 100", "nome": "Penha", "lon": -38.49777, "lat": -12.909631, "propria": true},
+  {"codigo": "SSA BO 100", "nome": "Bogari", "lon": -38.508098, "lat": -12.921845, "propria": true},
+  {"codigo": "SSA BO 200", "nome": "Bonfim", "lon": -38.514024, "lat": -12.924884, "propria": false},
+  {"codigo": "SSA FU 100", "nome": "Pedra Furada", "lon": -38.514847, "lat": -12.927686, "propria": false},
+  {"codigo": "SSA BV 100", "nome": "Boa Viagem", "lon": -38.514918, "lat": -12.931671, "propria": false},
+  {"codigo": "SSA RO 100", "nome": "Roma", "lon": -38.50859, "lat": -12.936587, "propria": false},
+  {"codigo": "SSA CG 100", "nome": "Canta Galo", "lon": -38.503702, "lat": -12.943101, "propria": false},
+  {"codigo": "SSA MC 100", "nome": "Marina Contorno", "lon": -38.518437, "lat": -12.978946, "propria": false},
+  {"codigo": "SSA PB 100", "nome": "Porto da Barra", "lon": -38.53296, "lat": -13.003303, "propria": false},
+  {"codigo": "SSA SM 100", "nome": "Santa Maria", "lon": -38.533539, "lat": -13.006464, "propria": false},
+  {"codigo": "SSA FB 100", "nome": "Farol da Barra", "lon": -38.530924, "lat": -13.010277, "propria": false},
+  {"codigo": "SSA FB 200", "nome": "Farol da Barra", "lon": -38.5262, "lat": -13.009646, "propria": false},
+  {"codigo": "SSA ON 100", "nome": "Ondina", "lon": -38.512613, "lat": -13.011346, "propria": true},
+  {"codigo": "SSA ON 200", "nome": "Ondina", "lon": -38.504297, "lat": -13.011456, "propria": true},
+  {"codigo": "SSA RV 100", "nome": "Rio Vermelho", "lon": -38.49696, "lat": -13.0113, "propria": true},
+  {"codigo": "SSA RV 200", "nome": "Rio Vermelho", "lon": -38.4927, "lat": -13.011701, "propria": false},
+  {"codigo": "SSA RV 300", "nome": "Buracão", "lon": -38.483116, "lat": -13.015215, "propria": true},
+  {"codigo": "SSA AM 100", "nome": "Amaralina", "lon": -38.475989, "lat": -13.014508, "propria": true},
+  {"codigo": "SSA AM 200", "nome": "Amaralina", "lon": -38.47139, "lat": -13.014612, "propria": true},
+  {"codigo": "SSA PI 100", "nome": "Pituba", "lon": -38.46266, "lat": -13.009614, "propria": false},
+  {"codigo": "SSA PI 200", "nome": "Pituba", "lon": -38.455502, "lat": -13.006623, "propria": false},
+  {"codigo": "SSA AR 200", "nome": "Armação", "lon": -38.439015, "lat": -12.9934, "propria": false},
+  {"codigo": "SSA BR 100", "nome": "Boca do Rio", "lon": -38.427479, "lat": -12.981742, "propria": false},
+  {"codigo": "SSA CO 100", "nome": "Corsário", "lon": -38.408739, "lat": -12.970435, "propria": false},
+  {"codigo": "SSA CO 200", "nome": "Patamares", "lon": -38.401369, "lat": -12.96465, "propria": false},
+  {"codigo": "SSA LP 100", "nome": "Lagoa de Pituaçu", "lon": -38.4135, "lat": -12.9672, "propria": false},
+  {"codigo": "SSA PA 100", "nome": "Piatã", "lon": -38.382501, "lat": -12.955093, "propria": false},
+  {"codigo": "SSA PF 100", "nome": "Placafor", "lon": -38.375178, "lat": -12.952477, "propria": false},
+  {"codigo": "SSA IT 100", "nome": "Itapuã", "lon": -38.362484, "lat": -12.952953, "propria": false},
+  {"codigo": "SSA IT 200", "nome": "Itapuã", "lon": -38.359605, "lat": -12.955408, "propria": false},
+  {"codigo": "SSA LA 100", "nome": "Lagoa do Abaeté", "lon": -38.358, "lat": -12.946, "propria": true},
+  {"codigo": "SSA FI 100", "nome": "Farol de Itapuã", "lon": -38.347501, "lat": -12.953252, "propria": true},
+  {"codigo": "SSA ST 100", "nome": "Stella Maris", "lon": -38.330627, "lat": -12.940559, "propria": true},
+  {"codigo": "SSA FL 100", "nome": "Flamengo", "lon": -38.323223, "lat": -12.933261, "propria": true},
+  {"codigo": "SSA FL 200", "nome": "Flamengo", "lon": -38.315648, "lat": -12.926373, "propria": true}
+ ]
+}
