@@ -3,7 +3,7 @@ Uso: python3 gera.py   (na pasta _fonte/rio-a-praia; grava o PDF, as imagens da 
 Usa a cópia do motor de mapas em ./motor. Precisa de geopandas, matplotlib, pypdf, reportlab, pillow e do pdftoppm."""
 import sys, os, io, json, subprocess, datetime
 AQUI = os.path.dirname(os.path.abspath(__file__)); RAIZ = os.path.dirname(os.path.dirname(AQUI))
-# motor: cópia fixada em ./motor (mapa.py e metadados.py da skill mapa-tecnico, versão de 28/12/2026); MAPA_TECNICO aponta para outra
+# motor: cópia fixada em ./motor (mapa.py e metadados.py da skill mapa-tecnico, versão de 28/12/2026, com rótulos fora das linhas de destaque); MAPA_TECNICO aponta para outra
 sys.path.insert(0, os.environ.get("MAPA_TECNICO") or os.path.join(AQUI, "motor"))
 import geopandas as gpd, matplotlib
 import mapa as _m
@@ -23,7 +23,11 @@ FI = dict(titulo=rio["relatorio"], produtor="INEMA", ano=str(rio["ano_relatorio"
 FB = dict(titulo=f"Boletim de Balneabilidade nº {bol['numero']}, de {bol['data']}", produtor="INEMA", ano=bol["data"][-4:], url=bol["url"])
 def A(g, f): g = g.copy(); g.attrs["fonte"] = f; return g
 def G(geos, f, **c): g = gpd.GeoDataFrame(c, geometry=list(geos), crs=31984); g.attrs["fonte"] = f; return g
-def nomes(m, L, h, nome): m.camada(G([Point(x, y) for x, y, _ in L], FC, nome=[n for *_, n in L]), "ponto", rotulo="nome", h=h, nome=nome, tam=.1, preench="#ffffff00", cor="#ffffff00")
+def nomes(m, L, h, nome):
+    """nomes soltos: (x, y, texto) ou (x, y, texto, ax, ay), em que (ax, ay) é o ponto a que o nome se refere: se ficar longe, o motor liga os dois com um tracinho."""
+    L = [tuple(l) + (None,) * (5 - len(l)) for l in L]; nan = float("nan")
+    g = G([Point(l[0], l[1]) for l in L], FC, nome=[l[2] for l in L]); g["_ax"] = [nan if l[3] is None else l[3] for l in L]; g["_ay"] = [nan if l[4] is None else l[4] for l in L]
+    m.camada(g, "ponto", rotulo="nome", h=h, nome=nome, tam=.1, preench="#ffffff00", cor="#ffffff00")
 
 _c = Mapa._corpo
 def _t(s, p):
@@ -47,22 +51,29 @@ def serie(s):
     for k in a.spines.values(): k.set_visible(False)
 
 cx, cy, esc = 551810, 8562330, 12500
-m = Mapa(G([box(cx - .12 * esc, cy - .13 * esc, cx + .12 * esc, cy + .13 * esc)], FC, id=[0]), "DO RIO À PRAIA DA BARRA", "A3", subtitulo="Rio dos Seixos e balneabilidade, Salvador, BA", escala=esc, folga=0, carimbo=dict(empresa="AMOSTRA DE PORTFÓLIO", autor="WILLIAN LÁZARO", numero="PORT-10"))
+m = Mapa(G([box(cx - .12 * esc, cy - .13 * esc, cx + .12 * esc, cy + .13 * esc)], FC, id=[0]), "DO RIO À PRAIA DA BARRA", "A3", subtitulo="Rio dos Seixos e balneabilidade, Salvador, BA", escala=esc, folga=0, carimbo=dict(empresa="AMOSTRA DE PORTFÓLIO", autor="WILLIAN LÁZARO", numero="PORT-02"))
 m.camada(A(C("mar"), FS), "agua", legenda="Mar e lagoa", nome="mar", preench="#d3e7f3", cor="#8fb9d3", esp=.12)
 m.camada(A(C("edificacoes"), FE), "contorno", legenda="Edificação", nome="edificacoes", preench="#e6e3dd", cor="#c9c3b8", esp=.05)
 m.camada(A(C("vias"), FS), "rio_fino", legenda="Via", nome="vias", cor="#a9a9a9", esp=.15)
+FBR = dict(titulo="bairros do Censo 2022", produtor="IBGE", ano="2022")
+m.camada(A(C("bairros"), FBR), "contorno", legenda="Limite de bairro", nome="bairros", cor="#2b2b2b", esp=.4, traco=(5, 1.6))
 m.camada(A(C("rio_galeria"), FO), "rio", legenda="Rio em galeria", nome="rio_galeria", cor="#1e3a8a", esp=.6, traco=(3, 1.2))
 m.camada(A(C("rio_aberto"), FO), "rio", legenda="Rio a céu aberto", nome="rio_aberto", cor="#0369a1", esp=.9)
 P = gpd.GeoDataFrame(D["praias"], geometry=gpd.points_from_xy([p["lon"] for p in D["praias"]], [p["lat"] for p in D["praias"]]), crs=4674).to_crs(31984)
+# dois pontos com o mesmo nome (Farol da Barra) levam o código da estação do boletim, para não parecer repetição
+P["rotulo"] = [n if (P.nome == n).sum() == 1 else f"{n} ({c.replace('SSA ', '')})" for n, c in zip(P.nome, P.codigo)]
+# o ponto FB 200 fica colado na saída da galeria: o nome dele é posto à mão, acima e à esquerda, para não cruzar o tracejado
+fb200 = P[P.codigo == "SSA FB 200"]; rot200 = fb200.rotulo.iloc[0] if len(fb200) else None; P.loc[P.codigo == "SSA FB 200", "rotulo"] = ""
 im, pr = P[~P.propria], P[P.propria]; grupos = []
-if len(im): m.camada(A(im[["nome", "codigo", "geometry"]], FB), "ponto", legenda="Praia imprópria para banho", rotulo="nome", h=2.6, nome="praia_impropria", preench="#c81e1e", cor="#ffffff", tam=2.6, esp=.4, marcador="X"); grupos.append("Praia imprópria")
-if len(pr): m.camada(A(pr[["nome", "codigo", "geometry"]], FB), "ponto", legenda="Praia própria para banho", rotulo="nome", h=2.6, nome="praia_propria", preench="#15803d", cor="#ffffff", tam=2.6, esp=.4, marcador="o"); grupos.append("Praia própria")
+if len(im): m.camada(A(im[["nome", "codigo", "rotulo", "geometry"]], FB), "ponto", legenda="Praia imprópria para banho", rotulo="rotulo", h=2.6, nome="praia_impropria", preench="#c81e1e", cor="#ffffff", tam=2.6, esp=.4, marcador="X"); grupos.append("Praia imprópria")
+if len(pr): m.camada(A(pr[["nome", "codigo", "rotulo", "geometry"]], FB), "ponto", legenda="Praia própria para banho", rotulo="rotulo", h=2.6, nome="praia_propria", preench="#15803d", cor="#ffffff", tam=2.6, esp=.4, marcador="o"); grupos.append("Praia própria")
 p1, p2 = gpd.GeoSeries.from_xy([-38.524858, -38.524422], [-12.993247, -13.010175], crs=4674).to_crs(31984)
 m.camada(G([p1, p2], FI, nome=["SEI 01", "SEI 02"]), "pico", legenda="Ponto de coleta no rio (INEMA)", nome="coleta_rio", preench="#6d28d9", cor="#ffffff", tam=3)
-nomes(m, [(p1.x - 40, p1.y + 75, "SEI 01"), (p1.x - 40, p1.y + 18, f"{rio['coliformes_sei01']} coliformes/100 mL"), (551640, 8561830, "SEI 02 e elevatória"), (551640, 8561775, f"{rio['coliformes_sei02']} coliformes/100 mL")], 2.5, "rotulo_rio")
+nomes(m, [(p1.x - 40, p1.y + 75, "SEI 01"), (p1.x - 40, p1.y + 18, f"{rio['coliformes_sei01']} coliformes/100 mL"), (551850, 8561830, "SEI 02 e elevatória", p2.x, p2.y), (551965, 8561774, f"{rio['coliformes_sei02']} coliformes/100 mL")], 2.5, "rotulo_rio")
+if rot200: nomes(m, [(fb200.geometry.iloc[0].x - 400, fb200.geometry.iloc[0].y + 48, rot200, fb200.geometry.iloc[0].x, fb200.geometry.iloc[0].y)], 2.6, "rotulo_fb200")
 nomes(m, [(552110, 8563290, "Rio dos Seixos"), (552000, 8562560, "Av. Centenário"), (551120, 8562330, "Barra"), (551900, 8562980, "Graça"), (552590, 8562480, "Calabar"), (551960, 8563720, "Canela")], 2.3, "lugares")
 m.ordenar_legenda = False; I = {x[1]: x for x in m.leg}; T = lambda s: ("titulo", s, None, None); L = lambda s: next(v for k, v in I.items() if k.startswith(s))
-m.leg = [T(f"Balneabilidade em {bol['data']}")] + [L(g) for g in grupos] + [T("Rio dos Seixos"), L("Rio a céu"), L("Rio em galeria"), L("Ponto de coleta"), T("Base"), L("Edifica"), L("Via"), L("Mar")]
+m.leg = [T(f"Balneabilidade em {bol['data']}")] + [L(g) for g in grupos] + [T("Rio dos Seixos"), L("Rio a céu"), L("Rio em galeria"), L("Ponto de coleta"), T("Base"), L("Limite de bairro"), L("Edifica"), L("Via"), L("Mar")]
 m.nota("Em tempo seco, o rio é desviado para o esgoto numa elevatória no Morro do Cristo. Em chuva forte, a água passa da barreira e chega ao mar (INEMA, 2024; UNEB, 2022).")
 m.nota(f"Coliformes termotolerantes no rio, campanha de {rio['campanha']}. O INEMA considera elevado acima de 1.000 por 100 mL.")
 m.nota("Praia classificada pela Resolução CONAMA 274/2000. Posição dos pontos de praia aproximada, pela descrição do boletim. O mapa mostra vizinhança entre rio e praia: não prova que o rio seja a única causa.")

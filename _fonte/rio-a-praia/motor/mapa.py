@@ -27,6 +27,7 @@ for _f in ("LiberationSans-Regular.ttf", "LiberationSans-Bold.ttf", "LiberationS
 FONTE = "Liberation Sans" if any(f.name == "Liberation Sans" for f in fm.fontManager.ttflist) else "DejaVu Sans"
 plt.rcParams.update({"font.family": FONTE, "pdf.fonttype": 42, "axes.unicode_minus": False, "hatch.linewidth": 0.4})
 PT = 72 / 25.4
+HALO = 1.5      # largura do contorno branco dos rótulos, em mm
 
 # estilo: (contorno, espessura mm, preenchimento, tracejado, tamanho do símbolo mm, marcador)
 ESTILOS = {
@@ -364,20 +365,23 @@ class Mapa:
         for e, v, g in self._linhas_grade:
             for s in getattr(g, "geoms", [g]):
                 if s.geom_type != "LineString": continue
-                c = np.array(s.coords); ax.plot(c[:, 0], c[:, 1], lw=.13 * PT, color="#3c6e8f" if self.tipo_grade == "utm" else "#555555", zorder=40, alpha=.75)
+                c = np.array(s.coords); pontas = n_rot = 0
                 for px, py in (c[0], c[-1]):
                     if self.tipo_grade == "utm": r = br(v)
                     else: r = gms(v, "lon" if e == "x" else "lat", seg=False)
                     if e == "x" and (abs(py - y0) < tol or abs(py - y1) < tol):
-                        b = abs(py - y0) < tol; a = X(px)
+                        b = abs(py - y0) < tol; a = X(px); pontas += 1
                         if not mx + 9 < a < mx + mw - 9: continue
-                        self._lin([a, a], [my - 1.5, my] if b else [my + mh, my + mh + 1.5], .18)
+                        self._lin([a, a], [my - 1.5, my] if b else [my + mh, my + mh + 1.5], .18); n_rot += 1
                         self._t(a, my - 2 if b else my + mh + 2, r, 1.8, "center", "top" if b else "bottom")
                     if e == "y" and (abs(px - x0) < tol or abs(px - x1) < tol):
-                        b = abs(px - x0) < tol; a = Y(py)
+                        b = abs(px - x0) < tol; a = Y(py); pontas += 1
                         if not my + 9 < a < my + mh - 9: continue
-                        self._lin([mx - 1.5, mx] if b else [mx + mw, mx + mw + 1.5], [a, a], .18)
+                        self._lin([mx - 1.5, mx] if b else [mx + mw, mx + mw + 1.5], [a, a], .18); n_rot += 1
                         self._t(mx - 2.2 if b else mx + mw + 2.2, a, r, 1.8, "right" if b else "left", "center", rot=90, rotation_mode="default")
+                # linha colada no canto do quadro, onde o rótulo não cabe: fica sem linha, para não sobrar grade sem coordenada
+                if pontas and not n_rot: continue
+                ax.plot(c[:, 0], c[:, 1], lw=.13 * PT, color="#3c6e8f" if self.tipo_grade == "utm" else "#555555", zorder=40, alpha=.75)
 
     # ---------- blocos da coluna ----------
     def _bloco_titulo(self, x, y, w):
@@ -693,6 +697,7 @@ class Mapa:
             self._lin([x0, x1], [y0 + L] * 2, .5)
             for c in cols[1:]: self._lin([c[0]] * 2, [y0, y0 + L], .25)
         ax = self.fig.add_axes([mx / self.W, my / self.H, mw / self.W, mh / self.H])
+        ax.set_zorder(self.pg.get_zorder() - 1)        # a moldura do mapa fica por cima do desenho, inteira
         self._desenha_mapa(ax); self._grade(ax, self.quadro, mx, my, mw, mh)
         self._ret(mx, my, mw, mh, .5, z=21)
         for i, (nomes, (x, y, w)) in enumerate(zip(p["cols"], cols)):
@@ -748,8 +753,15 @@ class Mapa:
     def _rotula(self, ax):
         """rótulos sem sobreposição; os que não cabem são contados e avisados."""
         x0, y0, x1, y1 = self.quadro.bounds; mm = self.esc / 1000
-        ocup = []; self.fora = 0
+        ocup = []; self.fora = 0; self.sobre_linha = []; self.repetidos = []
         pontos = []
+        # linhas de destaque (rio, rota, divisor: têm legenda e traço de 0,25 mm ou mais): nome nenhum fica em cima delas
+        destaque = []
+        for c in self.camadas:
+            if "raster" in c or c.get("_p") is None or not len(c["g"]) or c.get("sem_legenda"): continue
+            if self._tipo(c["g"]) == "linha" and c["e"]["cor"] != "none" and c["e"]["esp"] >= .25:
+                u = c["_p"].geometry.intersection(self.quadro.buffer(5 * mm)).union_all()
+                if not u.is_empty: destaque.append((c["g"], u.buffer((c["e"]["esp"] / 2 + .5) * mm)))
         for c in self.camadas:
             if c.get("_p") is not None and len(c["g"]) and self._tipo(c["g"]) == "ponto" and c["e"].get("marcador"):
                 r = (c["e"]["tam"] or 1.8) / 2 * mm
@@ -764,10 +776,16 @@ class Mapa:
                 s = l[col]
                 if s is None or (isinstance(s, float) and math.isnan(s)) or not str(s).strip(): continue
                 s = str(s); geo = l.geometry.intersection(self.quadro)
+                fixo = bool(l["_fixo"]) if "_fixo" in p.columns and l["_fixo"] == l["_fixo"] else False
+                guia = (float(l["_ax"]), float(l["_ay"])) if "_ax" in p.columns and l["_ax"] == l["_ax"] else None
                 if geo.is_empty: continue
                 w, a = self._larg(s, h) * mm, h * mm
-                if t == "ponto" and not e.get("marcador"): cand = [(geo.x, geo.y - a / 2 + dy * mm, "center") for dy in (0, 3, -3, 6, -6)]; rot = 0
-                elif t == "ponto": cand = [(geo.x + dx * mm, geo.y + dy * mm, ha) for dx, dy, ha in ((1.8, -h / 2, "left"), (-1.8, -h / 2, "right"), (0, 1.8, "center"), (0, -1.8 - h, "center"))]; rot = 0
+                if t == "ponto" and not e.get("marcador"):
+                    lado = w / mm / 2 + 2.5
+                    cand = [(geo.x + dx * mm, geo.y - a / 2 + dy * mm, "center") for dx, dy in ((0, 0), (0, 3), (0, -3), (0, 6), (0, -6), (lado, 0), (-lado, 0), (lado, 4), (-lado, 4), (lado, -4), (-lado, -4), (0, 9), (0, -9))]; rot = 0
+                elif t == "ponto":
+                    cand = [(geo.x + dx * mm, geo.y + dy * mm, ha) for dx, dy, ha in ((1.8, -h / 2, "left"), (-1.8, -h / 2, "right"), (0, 1.8, "center"), (0, -1.8 - h, "center"),
+                            (1.6, 1.2, "left"), (1.6, -h - 1.2, "left"), (-1.6, 1.2, "right"), (-1.6, -h - 1.2, "right"), (3.5, -h / 2, "left"), (-3.5, -h / 2, "right"), (0, 3.6, "center"), (0, -3.6 - h, "center"))]; rot = 0
                 elif t == "linha":
                     m = max(getattr(geo, "geoms", [geo]), key=lambda q: q.length)
                     if m.length < w * 1.3 or any(LineString([o, m.centroid]).length < 60 * mm for o in vistos.get(s, [])): continue
@@ -778,8 +796,12 @@ class Mapa:
                         M = m.interpolate(f * m.length); cand.append((M.x, M.y, rr))
                 else:
                     q = geo.representative_point(); cc = geo.centroid
-                    cand = [(z.x, z.y - a / 2, "center") for z in ((cc, q) if cc.within(geo) else (q,))]
-                for k in cand:
+                    cand = [(z.x, z.y - a / 2 + dy * mm, "center") for z in ((cc, q) if cc.within(geo) else (q,)) for dy in (0, 1.6 * h, -1.6 * h)]
+                reserva = None
+                for k in cand + [None]:
+                    if k is None:                           # nenhuma posição livre da linha: usa a melhor que sobrou e avisa
+                        if reserva is None: self.fora += 1; break
+                        k = reserva; reserva = "usada"
                     if t == "linha":
                         X, Y, rot = k; off = np.array([-math.sin(math.radians(rot)), math.cos(math.radians(rot))]) * (h * .9 * mm)
                         from shapely.affinity import rotate
@@ -788,16 +810,27 @@ class Mapa:
                         X, Y, ha = k; xa = X if ha == "left" else X - w if ha == "right" else X - w / 2
                         cx = box(xa, Y, xa + w, Y + a)
                     cx = cx.buffer(.45 * mm)
-                    if not cx.within(dentro) or any(cx.intersects(o) for o in ocup): continue
-                    if t != "ponto" and any(cx.intersects(o) for o in pontos): continue
-                    if t == "ponto" and sum(cx.intersects(o) for o in pontos) > (0): continue
+                    if not fixo:
+                        if not cx.within(dentro) or any(cx.intersects(o) for o in ocup): continue
+                        if t != "ponto" and any(cx.intersects(o) for o in pontos): continue
+                        if t == "ponto" and sum(cx.intersects(o) for o in pontos) > (0): continue
+                        if reserva != "usada" and any(cx.intersects(u) for go, u in destaque if not (t == "linha" and go is g)):
+                            if reserva is None: reserva = k
+                            continue
+                        if reserva == "usada": self.sobre_linha.append(s)
+                    if guia and t == "ponto":        # tracinho do rótulo até o ponto a que ele se refere
+                        from shapely.ops import nearest_points
+                        A_ = Point(guia); B_ = nearest_points(cx.buffer(-.1 * mm), A_)[0]; d_ = A_.distance(B_)
+                        if d_ > 2.5 * mm:
+                            f_ = 1.4 * mm / d_; xs = [A_.x + (B_.x - A_.x) * f_, B_.x]; ys = [A_.y + (B_.y - A_.y) * f_, B_.y]
+                            ax.plot(xs, ys, color="white", lw=.75 * PT, zorder=48, solid_capstyle="round"); ax.plot(xs, ys, color="#1a1a1a", lw=.22 * PT, zorder=49, solid_capstyle="round")
+                    if t == "ponto" and e.get("marcador") and s in vistos: self.repetidos.append(s)
                     ocup.append(cx); vistos.setdefault(s, []).append(l.geometry.centroid)
-                    halo = [pe.withStroke(linewidth=.5 * PT, foreground="white")]
+                    halo = [pe.withStroke(linewidth=(HALO + .4 if (reserva == "usada" or fixo) else HALO) * PT, foreground="white")]
                     cor = {"#2f7fb5": "#1f5f8b", "#5fa3cf": "#1f5f8b", "#a8713a": "#7d4f22"}.get(e.get("cor"), "#1a1a1a")
                     if t == "linha": self._t(X + off[0], Y + off[1], s, h, "center", "center", ax=ax, zorder=50, path_effects=halo, cor=cor, rot=rot, rotation_mode="anchor", style="italic" if cor == "#1f5f8b" else "normal")
                     else: self._t(X, Y, s, h, ha, "baseline", ax=ax, zorder=50, path_effects=halo, cor=cor)
                     break
-                else: self.fora += 1
 
     def salvar(self, base, dpi=200, metadado=None):
         """base.pdf, base.png, base.gpkg, base_metadados.xml/.txt, base_relatorio.txt.
@@ -819,6 +852,10 @@ class Mapa:
             self.avisos.append(f"{len(fora_notas)} notas não couberam na folha e saíram em {os.path.basename(base)}_notas.txt; "
                                "a remissiva entrou no quadro de fontes e notas. Entregue os dois juntos")
         if self.fora: self.avisos.append(f"{self.fora} rótulos não couberam sem sobrepor e ficaram de fora")
+        if getattr(self, "sobre_linha", None):
+            self.avisos.append("rótulo em cima de linha de destaque, por falta de lugar livre: " + ", ".join(dict.fromkeys(self.sobre_linha)) + ". Mude o ponto do nome ou a altura do texto e gere de novo")
+        if getattr(self, "repetidos", None):
+            self.avisos.append("pontos diferentes com o mesmo rótulo: " + ", ".join(dict.fromkeys(self.repetidos)) + ". Acrescente o código ou um complemento ao nome, para o leitor não achar que é repetição")
         for c in self.camadas:
             if c.get("_n") == 0 and not c.get("junto"): self.avisos.append(f"camada '{c['nome']}' não tem nada dentro do quadro")
         def _invisivel(e):      # camada só de rótulo: não desenha traço nem preenchimento
