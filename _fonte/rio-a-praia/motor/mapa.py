@@ -185,6 +185,20 @@ class Mapa:
         if legenda: self.leg.append(("item", legenda, e, self._amostra_tipo(e, self._tipo(g)), estilo, secao, ordem))
         return self
 
+    def nomes(self, itens, h=2.3, nome="lugares", fonte=None, crs=None):
+        """nomes soltos no mapa (bairro, avenida, rio, equipamento), sem marcador.
+        itens: tuplas (x, y, texto), (x, y, texto, ax, ay) ou (x, y, texto, ax, ay, fixo), nas coordenadas do mapa (ou em crs=).
+        (ax, ay) é o ponto a que o nome se refere: se o nome ficar a mais de 2,5 mm dele, sai um tracinho ligando os dois.
+        fixo=True escreve exatamente em (x, y), mesmo sobre linha de destaque, com halo maior: use só quando não houver lugar livre e a posição importar."""
+        L = [tuple(i) + (None,) * (6 - len(i)) for i in itens]; nan = float("nan")
+        g = gpd.GeoDataFrame(dict(nome=[i[2] for i in L]), geometry=[Point(i[0], i[1]) for i in L], crs=crs or self.crs)
+        g["_ax"] = [nan if i[3] is None else i[3] for i in L]; g["_ay"] = [nan if i[4] is None else i[4] for i in L]; g["_fixo"] = [bool(i[5]) for i in L]
+        if crs and str(crs) != str(self.crs):     # o ponto de referência acompanha a conversão
+            ref = gpd.GeoSeries([Point(i[3], i[4]) if i[3] is not None else Point(i[0], i[1]) for i in L], crs=crs).to_crs(self.crs)
+            g = g.to_crs(self.crs); g["_ax"] = [r.x if i[3] is not None else nan for r, i in zip(ref, L)]; g["_ay"] = [r.y if i[3] is not None else nan for r, i in zip(ref, L)]
+        if fonte: g.attrs["fonte"] = fonte
+        return self.camada(g, "ponto", rotulo="nome", h=h, nome=nome, tam=.1, preench="#ffffff00", cor="#ffffff00")
+
     def secoes(self, *nomes):
         """Ordem dos grupos da legenda, quando não for a ordem em que as camadas foram desenhadas."""
         self.ordem_secoes = list(nomes); return self
@@ -426,17 +440,34 @@ class Mapa:
         else:
             self.pg.plot([x + 3.5], [y + 1.7], marker=e["marcador"], ms=e["tam"] * PT, mfc=e["preench"], mec=e["cor"], mew=e["esp"] * PT, ls="", zorder=5)
 
+    LEG_2COL = 10    # com mais itens que isto, a legenda de folha deitada sai em duas colunas equilibradas
+
     def _bloco_legenda(self, x, y, w):
-        d = self._cab(x, y, w, "LEGENDA")
+        d0 = self._cab(x, y, w, "LEGENDA")
+        grupos = []
         for it in self.leg:
-            t, s, e, tipo = it[:4]
-            if t == "titulo":
-                for l in self._quebra(s, 1.8, w - 4, True): self._t(x + 2, y - d - 2.4, l, 1.8, neg=True); d += 3.4
-                d += .6; continue
-            ls = self._quebra(s, 1.8, w - 14)
-            self._amostra(x + 2, y - d - 3.4, e, tipo)
-            for i, l in enumerate(ls): self._t(x + 11.5, y - d - 2.6 - 2.9 * i, l, 1.8)
-            d += max(4.6, 2.9 * len(ls) + 1.6)
+            if it[0] == "titulo" or not grupos: grupos.append([])
+            grupos[-1].append(it)
+        def alt(its, wc):
+            return sum(3.4 * len(self._quebra(it[1], 1.8, wc - 4, True)) + .6 if it[0] == "titulo" else max(4.6, 2.9 * len(self._quebra(it[1], 1.8, wc - 14)) + 1.6) for it in its)
+        def desenha(its, x, wc, d):
+            for it in its:
+                t, s, e, tipo = it[:4]
+                if t == "titulo":
+                    for l in self._quebra(s, 1.8, wc - 4, True): self._t(x + 2, y - d - 2.4, l, 1.8, neg=True); d += 3.4
+                    d += .6; continue
+                ls = self._quebra(s, 1.8, wc - 14)
+                self._amostra(x + 2, y - d - 3.4, e, tipo)
+                for i, l in enumerate(ls): self._t(x + 11.5, y - d - 2.6 - 2.9 * i, l, 1.8)
+                d += max(4.6, 2.9 * len(ls) + 1.6)
+            return d
+        n = sum(1 for it in self.leg if it[0] != "titulo")
+        if n > self.LEG_2COL and w >= 100 and len(grupos) >= 2 and getattr(self, "ori", None) != "retrato":
+            # duas colunas: a quebra é sempre entre grupos, no ponto que deixa as alturas mais parecidas
+            wc = w / 2; hs = [alt(g, wc) for g in grupos]
+            k = min(range(1, len(grupos)), key=lambda i: abs(sum(hs[:i]) - sum(hs[i:])))
+            d = max(desenha([i for g in grupos[:k] for i in g], x, wc, d0), desenha([i for g in grupos[k:] for i in g], x + wc, wc, d0))
+        else: d = desenha(self.leg, x, w, d0)
         return d + .8
 
     def _bloco_escala(self, x, y, w):

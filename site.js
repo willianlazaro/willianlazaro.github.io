@@ -20,3 +20,17 @@ elos.forEach(a => a.addEventListener('click', () => { marca(a.getAttribute('href
 
 // Data de hoje na citação, no formato da ABNT
 { const d = new Date(), m = ['jan.','fev.','mar.','abr.','maio','jun.','jul.','ago.','set.','out.','nov.','dez.'][d.getMonth()]; document.querySelectorAll('.hoje').forEach(e => { e.textContent = d.getDate() + ' ' + m + ' ' + d.getFullYear(); }); }
+
+// A grade de mapas abre com uma fileira e o botão mostra a seguinte: três por vez no computador, dois no tablet e no celular
+{ const itens = [...document.querySelectorAll('.mapas .mapa')], lista = document.querySelector('.mapas');
+  if (lista && itens.length > 4) {
+    const largo = matchMedia('(min-width:821px)'), medio = matchMedia('(min-width:561px)');
+    const botao = document.createElement('button'); botao.type = 'button'; botao.className = 'botao sec mais';
+    const guardados = () => itens.filter(i => i.classList.contains('guardado'));
+    const rotulo = () => { const n = guardados().length; n ? botao.textContent = 'Ver mais mapas (' + n + ')' : botao.remove(); };
+    const abre = n => { const novos = guardados().slice(0, n); novos.forEach(i => i.classList.remove('guardado')); rotulo(); return novos[0]; };
+    itens.slice(largo.matches || !medio.matches ? 3 : 4).forEach(i => i.classList.add('guardado')); rotulo(); lista.after(botao);
+    botao.addEventListener('click', () => { const primeiro = abre(largo.matches ? 3 : 2); if (primeiro) primeiro.querySelector('a').focus({ preventScroll: true }); });
+    const alvo = () => { const e = location.hash && document.querySelector(location.hash); if (e && e.classList.contains('guardado')) { abre(itens.length); e.scrollIntoView(); } };
+    alvo(); addEventListener('hashchange', alvo);
+  } }
