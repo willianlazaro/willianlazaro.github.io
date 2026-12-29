@@ -80,6 +80,11 @@ from PIL import Image
 mm = 72 / 25.4; r = PdfReader(base + ".pdf"); p = r.pages[0]; W, H = float(p.mediabox.width), float(p.mediabox.height)
 bf = io.BytesIO(); c = canvas.Canvas(bf, pagesize=(W, H)); c.setFillColor(Color(.05, .11, .16, alpha=.11)); c.translate(152 * mm, H - 150 * mm); c.rotate(28)
 c.setFont("Helvetica-Bold", 40); c.drawCentredString(0, 8, "AMOSTRA DE PORTFÓLIO"); c.setFont("Helvetica", 26); c.drawCentredString(0, -24, "Willian Lázaro"); c.save()
+# marca do portfólio: "WILLIAN LÁZARO  |  PORTFÓLIO" em três linhas a 20 graus, igual à das pranchas. Nada vai ao site sem ela.
+k = W / 1190.5512; b2 = io.BytesIO(); c2 = canvas.Canvas(b2, pagesize=(W, H)); c2.setFillColor(Color(.35, .42, .5, alpha=.13)); c2.setFont("Helvetica-Bold", 45.945245 * k)
+for y in (623.7554, 362.76957, 101.78373):
+    c2.saveState(); c2.translate(500 * k, (y + 16.1) * k); c2.rotate(20); c2.drawString((136.29456 - 500) * k, -16.1 * k, "WILLIAN LÁZARO  |  PORTFÓLIO"); c2.restoreState()
+c2.save(); p.merge_page(PdfReader(io.BytesIO(b2.getvalue())).pages[0])
 p.merge_page(PdfReader(io.BytesIO(bf.getvalue())).pages[0]); w = PdfWriter(); w.add_page(p); w.pages[0].compress_content_streams(); w.add_metadata({"/Title": "Do rio à praia da Barra", "/Author": "Willian Lázaro"})
 dest = os.path.join(RAIZ, "mapa-do-rio-a-praia"); w.write(dest + ".pdf")
 subprocess.run(["pdftoppm", "-r", "200", "-png", "-singlefile", dest + ".pdf", os.path.join(tmp, "folha")], check=True)

@@ -3,12 +3,13 @@
 Site com amostras de mapas, serviços e experiência. HTML e CSS puros, sem etapa de montagem.
 
 - `index.html` e `site.css`: a página e o estilo
-- `mapa-*.pdf`: folhas A3 em escala exata
+- `mapa-*.pdf`: folhas A3 em escala exata, com as marcas "Amostra de portfólio" e "Willian Lázaro | Portfólio"
 - `mapa-*-recorte-*.webp`: só a área de cada mapa, usada na grade da página
 - `mapa-*-1000.webp`, `mapa-*-2000.webp` e `detalhe-*.webp`: as folhas inteiras e os detalhes em imagem
 
 - `site.js`: menu, destaque da seção e data da citação
-- `pranchas-*.pdf`: pranchas A1 de projetos acadêmicos
+- `pranchas-*.pdf`: pranchas A1 da ETA, da ETE e do aterro sanitário
+- `projeto-*-vista-*.webp`: uma vista de cada conjunto de pranchas, usada na seção Projetos
 - `_fonte/rio-a-praia/`: dados e script que refazem o mapa "Do rio à praia" (o Pages não publica pastas que começam com `_`)
 
 Letras: Inter e Outfit, licença SIL OFL 1.1.
