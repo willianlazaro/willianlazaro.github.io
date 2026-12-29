@@ -3,7 +3,7 @@
    A escolha fica no navegador (localStorage "wl_medicao": "sim" ou "nao") e muda em Preferências de cookies, no rodapé. */
 (() => {
   'use strict';
-  const ID = 'GTM-N6RJPMRK', K = 'wl_medicao';
+  const ID = 'GTM-N6RJPMRK', GA = 'G-N435MSFZW3', K = 'wl_medicao';
   const aviso = document.getElementById('ck'), pref = document.getElementById('ck-pref');
   let ligado = false, doRodape = false;
 
@@ -17,6 +17,7 @@
   function liga() {
     if (ligado) return;
     ligado = true;
+    window['ga-disable-' + GA] = false;
     window.dataLayer = window.dataLayer || [];
     window.gtag = function () { window.dataLayer.push(arguments); };
     // Só estatística: publicidade e personalização ficam sempre negadas
@@ -28,6 +29,7 @@
     vigiaSecoes();
   }
   function apagaCookies() {
+    window['ga-disable-' + GA] = true;
     const p = location.hostname.split('.'), doms = [''];
     for (let i = 0; i < p.length - 1; i++) doms.push('; domain=.' + p.slice(i).join('.'));
     document.cookie.split(';').map(c => c.split('=')[0].trim()).filter(n => /^_ga/.test(n)).forEach(n => doms.forEach(d => { document.cookie = n + '=; Max-Age=0; path=/' + d; }));
@@ -93,7 +95,8 @@
   addEventListener('storage', e => { if (e.key === K || e.key === null) confere(); });
   addEventListener('pageshow', confere);
 
-  if (aceito()) liga();
+  // Sem aceite, limpa também o que o Google possa ter regravado enquanto a página recarregava
+  if (aceito()) liga(); else apagaCookies();
   if (!aviso) return;
   document.getElementById('ck-sim').addEventListener('click', () => escolhe('sim'));
   document.getElementById('ck-nao').addEventListener('click', () => escolhe('nao'));
