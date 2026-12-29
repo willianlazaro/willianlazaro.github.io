@@ -1,9 +1,9 @@
-/* Medição de visitas do portfólio (Google Analytics, pelo contêiner do Tag Manager).
+/* Medição de visitas do portfólio (Google Analytics).
    Nada do Google é carregado e nenhum cookie é gravado antes do aceite no aviso.
    A escolha fica no navegador (localStorage "wl_medicao": "sim" ou "nao") e muda em Preferências de cookies, no rodapé. */
 (() => {
   'use strict';
-  const ID = 'GTM-N6RJPMRK', GA = 'G-N435MSFZW3', K = 'wl_medicao';
+  const GA = 'G-N435MSFZW3', K = 'wl_medicao';
   const aviso = document.getElementById('ck'), pref = document.getElementById('ck-pref');
   let ligado = false, doRodape = false;
 
@@ -23,8 +23,9 @@
     // Só estatística: publicidade e personalização ficam sempre negadas
     window.gtag('consent', 'default', { analytics_storage: 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
     window.gtag('js', new Date());
+    window.gtag('config', GA);
     const s = document.createElement('script');
-    s.async = true; s.src = 'https://www.googletagmanager.com/gtm.js?id=' + ID;
+    s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA;
     document.head.appendChild(s);
     vigiaSecoes();
   }
