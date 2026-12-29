@@ -61,26 +61,14 @@ figcaption{font-size:.9375rem;line-height:1.5;color:var(--mut);margin-top:12px}
 .folha img{width:100%}
 .folha:hover{border-color:var(--mut)}
 
-/* galeria que corre para o lado */
-.galeria{margin-top:36px}
-.trilho{--lado:max(24px,calc((100vw - 1080px)/2 + 24px));list-style:none;margin:0;padding:4px var(--lado) 6px;display:flex;gap:32px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:var(--lado);overscroll-behavior-x:contain;scrollbar-width:none}
-.trilho::-webkit-scrollbar{display:none}
-.slide{flex:0 0 min(860px,86vw);scroll-snap-align:start;display:flex;flex-direction:column}
-.slide .sobre-folha{flex:1;display:flex;flex-direction:column;align-items:flex-start}
-.slide .pdf{margin-top:auto}
-.controles{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;margin-top:14px}
-.passa{grid-column:2;display:flex;align-items:center;gap:12px}
-.seta{width:48px;height:48px;display:grid;place-content:center;border:1.5px solid var(--ink);border-radius:50%;background:none;color:var(--ink);cursor:pointer}
-.seta:hover{background:var(--tint)}
-.pontos{display:flex;gap:2px;margin:0 4px}
-.pontos button{width:28px;height:44px;padding:0;border:0;background:none;cursor:pointer;display:grid;place-content:center}
-.pontos button::before{content:"";width:10px;height:10px;border-radius:50%;border:1.5px solid var(--mut)}
-.pontos button[aria-current]::before{background:var(--cor);border-color:var(--cor);width:22px;border-radius:5px}
-.conta{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.pausa{grid-column:3;justify-self:end;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1.5px solid var(--line);border-radius:10px;background:none;color:var(--ink);font:inherit;font-size:.9375rem;font-weight:600;cursor:pointer}
-.pausa:hover{border-color:var(--mut)}
-.sobre-folha{margin-top:18px}
-.sobre-folha p{color:var(--mut);margin:0 0 8px;max-width:44em}
+/* cinco mapas em grade parada: o primeiro ocupa a linha inteira, os outros quatro vão em duas colunas */
+.mapas{list-style:none;margin:44px 0 0;padding:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px}
+.mapa{min-width:0}
+.mapa .folha img{aspect-ratio:1280/1369;object-fit:contain}
+.mapa h3{margin-top:18px}
+.mapa p{color:var(--mut);margin:0}
+.mapa:first-child{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:56px;align-items:center;padding-bottom:56px;border-bottom:1px solid var(--line)}
+.mapa:first-child h3{font:800 1.5rem/1.2 Outfit,Inter,sans-serif;letter-spacing:-.01em;margin:0 0 10px}
 .pdf{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
 
 /* detalhe da legenda */
@@ -122,9 +110,11 @@ td:last-child,th:last-child{padding-right:0}
 .cartao p{color:var(--mut);margin:0 0 8px}
 
 /* skills */
-.skills{display:grid;grid-template-columns:repeat(3,1fr);gap:0 40px;margin:32px 0 0;border-top:1px solid var(--line)}
+.skills{counter-reset:sk;display:grid;grid-template-columns:repeat(3,1fr);gap:0 40px;margin:32px 0 0;border-top:1px solid var(--line)}
 .skills div{padding:16px 0;border-bottom:1px solid var(--line)}
+.skills div{counter-increment:sk}
 .skills dt{font-weight:600}
+.skills dt::before{content:counter(sk) ". "}
 .skills dd{margin:4px 0 0;color:var(--mut);font-size:.9375rem;line-height:1.55}
 .aviso{margin:20px 0 0;color:var(--mut);font-size:.9375rem}
 .pubs .pdf{min-height:44px}
@@ -171,15 +161,17 @@ footer p{margin:4px auto;max-width:62em}
 @media (max-width:1000px){.larga{gap:16px}}
 @media (max-width:860px){.larga{display:none}.menu{display:block}}
 @media (max-width:1000px) and (min-width:821px){.skills{grid-template-columns:repeat(2,1fr)}}
-button:focus-visible,summary:focus-visible,.trilho:focus-visible{outline:3px solid var(--cor);outline-offset:3px}
-@media (forced-colors:active){.seta,.botao{border:1.5px solid ButtonText}}
+button:focus-visible,summary:focus-visible{outline:3px solid var(--cor);outline-offset:3px}
+@media (forced-colors:active){.botao{border:1.5px solid ButtonText}}
 @media (max-width:820px){
  section{padding:56px 0}
  .hero{padding:44px 0 56px}
  .hero .w,.rec,.passos,.quem,.skills{grid-template-columns:minmax(0,1fr)}
  .hero .w,.rec{gap:40px}
  .lema{font-size:1.125rem}
- .trilho{gap:18px}
+ .mapas{gap:44px 24px}
+ .mapa:first-child{display:block;padding-bottom:0;border-bottom:0}
+ .mapa:first-child h3{font:600 1.1875rem/1.35 Inter,system-ui,sans-serif;letter-spacing:0;margin:18px 0 6px}
  .passos{gap:0}.passos li{padding:20px 0;border-bottom:1px solid var(--line)}.passos li+li::before{display:none}
  .quem{gap:24px}.quem .foto{width:136px;height:136px}
  .recorte img{aspect-ratio:1;object-fit:cover}
@@ -196,9 +188,9 @@ button:focus-visible,summary:focus-visible,.trilho:focus-visible{outline:3px sol
 }
 @media (max-width:440px){.acoes .botao{flex:1 1 100%}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-@media print{.topo,.acoes,.controles{display:none}.trilho{display:block}.slide{margin-bottom:24px}section{padding:24px 0}}
+@media (max-width:560px){.mapas{grid-template-columns:minmax(0,1fr)}footer nav{display:grid;grid-template-columns:auto auto;justify-content:center;justify-items:center;gap:0 32px}}
+@media print{.topo,.acoes{display:none}.mapa{break-inside:avoid}section{padding:24px 0}}
 @media (max-width:820px){
- .controles{grid-template-columns:1fr;justify-items:center;gap:10px}.passa,.pausa{grid-column:1;justify-self:center}.pausa{white-space:nowrap}
  .hero{text-align:center}.hero .acoes{justify-content:center}.hero .lema{margin-left:auto;margin-right:auto}
  .quem{justify-items:center;text-align:center}.quem .texto>p{margin-left:auto;margin-right:auto}.quem .fatos{text-align:left}
  .projeto .botao{display:flex;width:fit-content;margin-left:auto;margin-right:auto}

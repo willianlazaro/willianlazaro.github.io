@@ -1,5 +1,5 @@
 """Refaz o mapa "Do rio à praia da Barra" a partir de dados.json e camadas.gpkg.
-Uso: python3 gera.py   (na pasta _fonte/rio-a-praia; grava o PDF e as imagens na raiz do site)
+Uso: python3 gera.py   (na pasta _fonte/rio-a-praia; grava o PDF, as imagens da folha e o recorte do mapa na raiz do site)
 Usa a cópia do motor de mapas em ./motor. Precisa de geopandas, matplotlib, pypdf, reportlab, pillow e do pdftoppm."""
 import sys, os, io, json, subprocess, datetime
 AQUI = os.path.dirname(os.path.abspath(__file__)); RAIZ = os.path.dirname(os.path.dirname(AQUI))
@@ -85,4 +85,20 @@ dest = os.path.join(RAIZ, "mapa-do-rio-a-praia"); w.write(dest + ".pdf")
 subprocess.run(["pdftoppm", "-r", "200", "-png", "-singlefile", dest + ".pdf", os.path.join(tmp, "folha")], check=True)
 q = 200 / 25.4; im = Image.open(os.path.join(tmp, "folha.png")).convert("RGB").crop([round(v * q) for v in (19, 9, 411, 288)])
 for wd in (1000, 2000): im.resize((wd, round(wd * im.height / im.width)), Image.LANCZOS).save(f"{dest}-{wd}.webp", quality=82, method=6)
+
+# recorte só da área do mapa, sem a lateral da folha, para a grade do site.
+# O quadro é achado pelas linhas longas da folha: borda, quadro (esquerda e direita), divisor da lateral, borda.
+import numpy as np
+folha = Image.open(os.path.join(tmp, "folha.png")).convert("RGB"); esc = np.asarray(folha.convert("L")) < 90
+def _grupos(v):
+    g = []
+    for i in v:
+        if g and i - g[-1][-1] <= 3: g[-1].append(int(i))
+        else: g.append([int(i)])
+    return g
+gc = _grupos(np.where(esc.sum(0) > esc.shape[0] * .85)[0]); gr = _grupos(np.where(esc.sum(1) > esc.shape[1] * .55)[0])
+if len(gc) != 5 or len(gr) != 4: sys.exit("Não achei o quadro do mapa na folha: confira o recorte antes de publicar.")
+# 3 px para dentro da linha do quadro; 25 px à esquerda e 65 px à direita a menos, sem cortar o gráfico nem o ponto de Ondina
+rec = folha.crop((gc[1][-1] + 1 + 3 + 25, gr[1][-1] + 1 + 3, gc[2][0] - 3 - 65, gr[2][0] - 3))
+for wd in (640, 1280): rec.resize((wd, round(wd * rec.height / rec.width)), Image.LANCZOS).save(f"{dest}-recorte-{wd}.webp", quality=82, method=6)
 print("Pronto:", dest + ".pdf")
