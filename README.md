@@ -1,6 +1,6 @@
 # Willian Lázaro, mapas e geoprocessamento ambiental
 
-Site com amostras de mapas, serviços e experiência. HTML e CSS puros, sem etapa de montagem.
+Site com mapas, projetos, skills, publicações e experiência. HTML e CSS puros, sem etapa de montagem.
 
 - `index.html` e `site.css`: a página e o estilo
 - `mapa-*.pdf`: folhas A3 em escala exata, com as marcas "Amostra de portfólio" e "Willian Lázaro | Portfólio"
