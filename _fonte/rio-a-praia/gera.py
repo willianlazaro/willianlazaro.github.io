@@ -1,4 +1,4 @@
-"""Refaz o mapa "Do rio à praia da Barra" a partir de dados.json e camadas.gpkg.
+"""Refaz o mapa "Rio dos Seixos e praia da Barra" a partir de dados.json e camadas.gpkg.
 Uso: python3 gera.py   (na pasta _fonte/rio-a-praia; grava o PDF, as imagens da folha e o recorte do mapa na raiz do site)
 Usa a cópia do motor de mapas em ./motor. Precisa de geopandas, matplotlib, pypdf, reportlab, pillow e do pdftoppm."""
 import sys, os, io, json, subprocess, datetime
@@ -51,7 +51,7 @@ def serie(s):
     for k in a.spines.values(): k.set_visible(False)
 
 cx, cy, esc = 551810, 8562330, 12500
-m = Mapa(G([box(cx - .12 * esc, cy - .13 * esc, cx + .12 * esc, cy + .13 * esc)], FC, id=[0]), "DO RIO À PRAIA DA BARRA", "A3", subtitulo="Rio dos Seixos e balneabilidade, Salvador, BA", escala=esc, folga=0, carimbo=dict(empresa="AMOSTRA DE PORTFÓLIO", autor="WILLIAN LÁZARO", numero="PORT-02"))
+m = Mapa(G([box(cx - .12 * esc, cy - .13 * esc, cx + .12 * esc, cy + .13 * esc)], FC, id=[0]), "RIO DOS SEIXOS E PRAIA DA BARRA", "A3", subtitulo="Qualidade da água do rio e balneabilidade, Salvador, BA", escala=esc, folga=0, carimbo=dict(empresa="AMOSTRA DE PORTFÓLIO", autor="WILLIAN LÁZARO", numero="PORT-02"))
 m.camada(A(C("mar"), FS), "agua", legenda="Mar e lagoa", nome="mar", preench="#d3e7f3", cor="#8fb9d3", esp=.12)
 m.camada(A(C("edificacoes"), FE), "contorno", legenda="Edificação", nome="edificacoes", preench="#e6e3dd", cor="#c9c3b8", esp=.05)
 m.camada(A(C("vias"), FS), "rio_fino", legenda="Via", nome="vias", cor="#a9a9a9", esp=.15)
@@ -96,7 +96,7 @@ k = W / 1190.5512; b2 = io.BytesIO(); c2 = canvas.Canvas(b2, pagesize=(W, H)); c
 for y in (623.7554, 362.76957, 101.78373):
     c2.saveState(); c2.translate(500 * k, (y + 16.1) * k); c2.rotate(20); c2.drawString((136.29456 - 500) * k, -16.1 * k, "WILLIAN LÁZARO  |  PORTFÓLIO"); c2.restoreState()
 c2.save(); p.merge_page(PdfReader(io.BytesIO(b2.getvalue())).pages[0])
-p.merge_page(PdfReader(io.BytesIO(bf.getvalue())).pages[0]); w = PdfWriter(); w.add_page(p); w.pages[0].compress_content_streams(); w.add_metadata({"/Title": "Do rio à praia da Barra", "/Author": "Willian Lázaro"})
+p.merge_page(PdfReader(io.BytesIO(bf.getvalue())).pages[0]); w = PdfWriter(); w.add_page(p); w.pages[0].compress_content_streams(); w.add_metadata({"/Title": "Rio dos Seixos e praia da Barra", "/Author": "Willian Lázaro"})
 dest = os.path.join(RAIZ, "mapa-do-rio-a-praia"); w.write(dest + ".pdf")
 subprocess.run(["pdftoppm", "-r", "200", "-png", "-singlefile", dest + ".pdf", os.path.join(tmp, "folha")], check=True)
 q = 200 / 25.4; im = Image.open(os.path.join(tmp, "folha.png")).convert("RGB").crop([round(v * q) for v in (19, 9, 411, 288)])

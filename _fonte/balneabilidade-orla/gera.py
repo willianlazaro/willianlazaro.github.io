@@ -1,4 +1,4 @@
-"""Refaz o mapa "Onde dá para tomar banho de mar" (balneabilidade da orla de Salvador) a partir de dados.json e camadas.gpkg.
+"""Refaz o mapa "Balneabilidade das praias" (balneabilidade da orla de Salvador) a partir de dados.json e camadas.gpkg.
 Uso: python3 gera.py   (na pasta _fonte/balneabilidade-orla; grava na raiz do site o PDF e os dois recortes do mapa)
 Usa a cópia do motor de mapas em ../rio-a-praia/motor. Precisa de geopandas, matplotlib, pypdf, reportlab, pillow e do pdftoppm."""
 import sys, os, io, json, subprocess, datetime
@@ -26,8 +26,8 @@ def G(geos, f, **c): g = gpd.GeoDataFrame(c, geometry=list(geos), crs=31984); g.
 cx, cy, esc = 561000, 8578000, 150000
 q = box(cx - .16 * esc, cy - .17 * esc, cx + .16 * esc, cy + .17 * esc)
 terra = unary_union(C("terra").geometry).buffer(0); mun = C("municipios").dissolve("NM_MUN", as_index=False); mun["ssa"] = mun.CD_MUN.astype(str) == "2927408"
-m = Mapa(G([box(cx - .12 * esc, cy - .13 * esc, cx + .12 * esc, cy + .13 * esc)], FC, id=[0]), "ONDE DÁ PARA TOMAR BANHO DE MAR", "A3",
-         subtitulo="Balneabilidade da orla de Salvador, BA, " + (bol.get("periodo") or f"boletim de {bol['data']}"), escala=esc, folga=0,
+m = Mapa(G([box(cx - .12 * esc, cy - .13 * esc, cx + .12 * esc, cy + .13 * esc)], FC, id=[0]), "BALNEABILIDADE DAS PRAIAS", "A3",
+         subtitulo="Orla de Salvador, BA, " + (bol.get("periodo") or f"boletim de {bol['data']}"), escala=esc, folga=0,
          carimbo=dict(empresa="AMOSTRA DE PORTFÓLIO", autor="WILLIAN LÁZARO", numero="PORT-07"))
 m.camada(G([q.difference(terra)], FM, nome=["Mar"]), "agua", legenda="Mar, lagoa e represa", nome="mar", preench="#d3e7f3", cor="#8fb9d3", esp=.12)
 m.camada(A(mun[~mun.ssa], FM), "vizinho", legenda="Município vizinho", nome="vizinhos", preench="#eceae4", cor="#8a8a8a", esp=.2, traco=(6, 2, 1, 2))
@@ -77,7 +77,7 @@ bf = io.BytesIO(); c = canvas.Canvas(bf, pagesize=(W, H)); c.setFillColor(Color(
 for y in (623.7554, 362.76957, 101.78373):
     c.saveState(); c.translate(500 * k, (y + 16.1) * k); c.rotate(20); c.drawString((136.29456 - 500) * k, -16.1 * k, "WILLIAN LÁZARO  |  PORTFÓLIO"); c.restoreState()
 c.save(); p.merge_page(PdfReader(io.BytesIO(bf.getvalue())).pages[0]); w = PdfWriter(); w.add_page(p); w.pages[0].compress_content_streams()
-w.add_metadata({"/Title": "Onde dá para tomar banho de mar", "/Author": "Willian Lázaro"}); dest = os.path.join(RAIZ, "mapa-balneabilidade-orla"); w.write(dest + ".pdf")
+w.add_metadata({"/Title": "Balneabilidade das praias", "/Author": "Willian Lázaro"}); dest = os.path.join(RAIZ, "mapa-balneabilidade-orla"); w.write(dest + ".pdf")
 
 # recorte só da área do mapa, para a grade do site: o quadro é achado pelas linhas longas da folha
 subprocess.run(["pdftoppm", "-r", "200", "-png", "-singlefile", dest + ".pdf", os.path.join(tmp, "folha")], check=True)
