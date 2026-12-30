@@ -55,7 +55,7 @@ m = Mapa(G([box(cx - .12 * esc, cy - .13 * esc, cx + .12 * esc, cy + .13 * esc)]
 m.camada(A(C("mar"), FS), "agua", legenda="Mar e lagoa", nome="mar", preench="#d3e7f3", cor="#8fb9d3", esp=.12)
 m.camada(A(C("edificacoes"), FE), "contorno", legenda="Edificação", nome="edificacoes", preench="#e6e3dd", cor="#c9c3b8", esp=.05)
 m.camada(A(C("vias"), FS), "rio_fino", legenda="Via", nome="vias", cor="#a9a9a9", esp=.15)
-FBR = dict(titulo="bairros do Censo 2022", produtor="IBGE", ano="2022")
+FBR = dict(titulo="bairros do Censo 2022", produtor="IBGE", ano="2022", escala=250000)
 m.camada(A(C("bairros"), FBR), "contorno", legenda="Limite de bairro", nome="bairros", cor="#2b2b2b", esp=.4, traco=(5, 1.6))
 m.camada(A(C("rio_galeria"), FO), "rio", legenda="Rio em galeria", nome="rio_galeria", cor="#1e3a8a", esp=.6, traco=(3, 1.2))
 m.camada(A(C("rio_aberto"), FO), "rio", legenda="Rio a céu aberto", nome="rio_aberto", cor="#0369a1", esp=.9)

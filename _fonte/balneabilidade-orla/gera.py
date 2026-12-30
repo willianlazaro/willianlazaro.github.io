@@ -16,7 +16,7 @@ D = json.load(open(os.path.join(AQUI, "dados.json"), encoding="utf-8")); bol, pr
 assert len({p["codigo"] for p in praias}) == len(praias), "código de praia repetido em dados.json"
 assert all(isinstance(p["propria"], bool) for p in praias), "o campo propria deve ser true ou false"
 C = lambda n: gpd.read_file(os.path.join(AQUI, "camadas.gpkg"), layer=n).to_crs(31984)
-FM = dict(titulo="malha municipal e bairros do Censo 2022", produtor="IBGE", ano="2022")
+FM = dict(titulo="malha municipal e bairros do Censo 2022", produtor="IBGE", ano="2022", escala=250000)
 FO = dict(titulo="vias, água e uso do solo (OpenStreetMap, ODbL)", produtor="Overture Maps", ano="2026")
 FC = dict(titulo="cálculos deste mapa", produtor="elaboração própria", ano=str(datetime.date.today().year))
 FI = dict(titulo=f"Boletim de Balneabilidade {bol['numero']}, Litoral de Salvador, de {bol['data']}", produtor="INEMA", ano=bol["data"][-4:], url=bol["url"])

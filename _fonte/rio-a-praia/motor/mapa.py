@@ -574,7 +574,7 @@ class Mapa:
         p = self.pec
         if p and p["classe"]: N.append(f"Classe de exatidão (PEC): {p['classe']}. {p['metodo']}.")
         elif p and p["ep"]: N.append(f"Erro-padrão verificado: {br(p['ep'], 1)} m. {p['metodo'] or ''}")
-        else: N.append("Exatidão cartográfica (PEC) não verificada em campo; sem classe atribuída.")
+        else: N.append("Exatidão cartográfica não verificada em campo: sem classe do PEC e sem erro-padrão medido (Decreto 89.817, arts. 9º e 10).")
         return N + self.extra_notas
 
     def _bloco_notas(self, x, y, w, h=1.8, altura_livre=None):
